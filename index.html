@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quinta do Lago Services — Concept Prototypes</title>
-  <meta name="description" content="Proof of concept micro-sites for Q Landscape and VigiQuinta / Team 6." />
+  <title>Quinta do Lago Services</title>
+  <meta name="description" content="Q Landscape, VigiQuinta, Property Management and QDL Care — Quinta do Lago property services." />
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,9 +14,7 @@
     :root {
       --forest: #1c2b1c;
       --forest-deep: #121c12;
-      --charcoal: #0f1215;
       --warm: #c4a574;
-      --cream: #f8f5f0;
       --white: #ffffff;
     }
 
@@ -24,215 +22,242 @@
     
     body {
       font-family: 'Outfit', system-ui, sans-serif;
-      height: 100vh;
-      overflow: hidden;
-      background: #000;
-    }
-
-    .split {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      height: 100vh;
-      position: relative;
-    }
-
-    .panel {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      overflow: hidden;
-      transition: flex 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-      cursor: pointer;
-      text-decoration: none;
+      min-height: 100vh;
+      background: #0a0c0a;
       color: var(--white);
     }
 
-    .panel::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: inherit;
-      transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-      z-index: 0;
-    }
-
-    .panel:hover::before {
-      transform: scale(1.06);
-    }
-
-    .panel-left {
-      background:
-        linear-gradient(160deg, rgba(18,28,18,0.88) 0%, rgba(28,43,28,0.7) 100%),
-        url('https://d14k3pdvyik68f.cloudfront.net/uploads/media/3636d936d199b9978e1150fdaa64b40a.png') center/cover no-repeat;
-    }
-
-    .panel-right {
-      background:
-        linear-gradient(160deg, rgba(15,18,21,0.9) 0%, rgba(26,31,36,0.75) 100%),
-        url('https://d14k3pdvyik68f.cloudfront.net/uploads/media/c85c886ee0113410b3427869d451b29b_umPU4qd.jpg') center/cover no-repeat;
-    }
-
-    .panel-content {
-      position: relative;
-      z-index: 2;
-      padding: 2rem;
-      max-width: 420px;
-      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .panel:hover .panel-content {
-      transform: translateY(-8px);
-    }
-
-    .panel-label {
-      font-size: 0.75rem;
-      font-weight: 500;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--warm);
-      margin-bottom: 1.2rem;
-      opacity: 0.95;
-    }
-
-    .panel h2 {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(2.4rem, 4.5vw, 3.4rem);
-      font-weight: 600;
-      line-height: 1.1;
-      margin-bottom: 1rem;
-      letter-spacing: -0.02em;
-    }
-
-    .panel p {
-      font-size: 1.05rem;
-      font-weight: 300;
-      opacity: 0.88;
-      margin-bottom: 2rem;
-      line-height: 1.55;
-    }
-
-    .panel-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.85rem 1.8rem;
-      border: 1.5px solid rgba(255,255,255,0.45);
-      border-radius: 60px;
-      font-size: 0.9rem;
-      font-weight: 500;
-      transition: all 0.35s ease;
-      background: transparent;
-      color: var(--white);
-    }
-
-    .panel:hover .panel-cta {
-      background: var(--warm);
-      border-color: var(--warm);
-      color: var(--forest-deep);
-      transform: translateY(-2px);
-      box-shadow: 0 10px 28px rgba(196, 165, 116, 0.35);
-    }
-
-    /* Center divider question */
-    .center-question {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      z-index: 10;
-      pointer-events: none;
-      text-align: center;
-    }
-
-    .center-question span {
-      display: inline-block;
-      background: rgba(0,0,0,0.55);
-      backdrop-filter: blur(12px);
-      padding: 0.7rem 1.6rem;
-      border-radius: 50px;
-      font-size: 0.78rem;
-      font-weight: 500;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.9);
-      border: 1px solid rgba(255,255,255,0.12);
-    }
-
-    /* Top brand */
     .top-bar {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 20;
       display: flex;
       justify-content: space-between;
       align-items: center;
       padding: 1.4rem 2.2rem;
-      pointer-events: none;
     }
 
     .top-brand {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.15rem;
+      font-size: 1.2rem;
       font-weight: 600;
-      color: rgba(255,255,255,0.9);
       letter-spacing: 0.04em;
     }
-
     .top-brand small {
       display: block;
       font-family: 'Outfit', sans-serif;
       font-size: 0.65rem;
       font-weight: 400;
-      letter-spacing: 0.2em;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      opacity: 0.6;
-      margin-top: 0.15rem;
+      opacity: 0.55;
+      margin-top: 0.2rem;
     }
-
     .top-note {
       font-size: 0.75rem;
-      color: rgba(255,255,255,0.55);
-      letter-spacing: 0.04em;
+      color: rgba(255,255,255,0.5);
     }
 
-    /* Hover expand effect */
-    .split:hover .panel {
-      flex: 0.92;
+    .intro {
+      text-align: center;
+      padding: 1.5rem 1.5rem 2.5rem;
+      max-width: 640px;
+      margin: 0 auto;
     }
-    .split:hover .panel:hover {
-      flex: 1.18;
+    .intro h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 2.7rem);
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+      letter-spacing: -0.02em;
+    }
+    .intro p {
+      font-size: 1.05rem;
+      font-weight: 300;
+      opacity: 0.75;
+      line-height: 1.6;
     }
 
-    /* Mobile */
-    @media (max-width: 780px) {
-      body { overflow: auto; height: auto; }
-      .split {
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.3rem;
+      max-width: 960px;
+      margin: 0 auto 2.5rem;
+      padding: 0 1.5rem;
+    }
+
+    .card {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      min-height: 340px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      text-decoration: none;
+      color: var(--white);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s;
+    }
+    .card:not(.disabled):hover {
+      transform: translateY(-8px);
+      box-shadow: 0 28px 56px -18px rgba(0,0,0,0.55);
+    }
+
+    .card-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.7s ease;
+    }
+    .card:not(.disabled):hover .card-bg {
+      transform: scale(1.06);
+    }
+    .card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10,12,10,0.94) 0%, rgba(10,12,10,0.45) 55%, rgba(10,12,10,0.3) 100%);
+    }
+
+    .card-content {
+      position: relative;
+      z-index: 2;
+      padding: 1.8rem 1.6rem;
+    }
+    .card-label {
+      font-size: 0.72rem;
+      font-weight: 550;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--warm);
+      margin-bottom: 0.6rem;
+    }
+    .card h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.75rem;
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+      line-height: 1.15;
+    }
+    .card p {
+      font-size: 0.92rem;
+      font-weight: 300;
+      opacity: 0.85;
+      margin-bottom: 1.3rem;
+      line-height: 1.5;
+    }
+    .card-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 0.6rem 1.25rem;
+      border: 1.5px solid rgba(255,255,255,0.35);
+      border-radius: 50px;
+      transition: all 0.3s ease;
+    }
+    .card:not(.disabled):hover .card-cta {
+      background: var(--warm);
+      border-color: var(--warm);
+      color: var(--forest-deep);
+    }
+
+    /* Disabled card */
+    .card.disabled {
+      cursor: default;
+      opacity: 0.55;
+      filter: grayscale(0.35);
+    }
+    .card.disabled .card-cta {
+      border-color: rgba(255,255,255,0.2);
+      color: rgba(255,255,255,0.5);
+      font-size: 0.8rem;
+    }
+    .coming-soon {
+      display: inline-block;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: rgba(255,255,255,0.12);
+      padding: 0.25rem 0.6rem;
+      border-radius: 30px;
+      margin-bottom: 0.7rem;
+      color: rgba(255,255,255,0.7);
+    }
+
+    /* Featured Care card spanning full width feel */
+    .care-row {
+      max-width: 960px;
+      margin: 0 auto 4rem;
+      padding: 0 1.5rem;
+    }
+    .card-care {
+      min-height: 280px;
+      background: linear-gradient(135deg, #1a2e1a 0%, #243d24 50%, #1c2b1c 100%);
+      border: 1px solid rgba(196,165,116,0.25);
+    }
+    .card-care .card-overlay {
+      background: linear-gradient(to right, rgba(18,28,18,0.3) 0%, rgba(18,28,18,0.15) 100%);
+    }
+    .card-care .card-content {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.5rem;
+      padding: 2.2rem 2rem;
+    }
+    .card-care .text-block {
+      max-width: 520px;
+    }
+    .card-care h2 {
+      font-size: 2.1rem;
+      margin-bottom: 0.7rem;
+    }
+    .card-care p {
+      margin-bottom: 0;
+      opacity: 0.88;
+    }
+    .card-care .card-cta {
+      background: var(--warm);
+      border-color: var(--warm);
+      color: var(--forest-deep);
+      padding: 0.85rem 1.7rem;
+      font-size: 0.95rem;
+    }
+    .card-care:hover .card-cta {
+      background: #b08d4f;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(196,165,116,0.35);
+    }
+
+    .card-1 .card-bg {
+      background-image: url('https://d14k3pdvyik68f.cloudfront.net/uploads/media/3636d936d199b9978e1150fdaa64b40a.png');
+    }
+    .card-2 .card-bg {
+      background-image: url('https://d14k3pdvyik68f.cloudfront.net/uploads/media/c85c886ee0113410b3427869d451b29b_umPU4qd.jpg');
+    }
+    .card-3 .card-bg {
+      background-image: url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=900&q=85');
+    }
+
+    .footer-note {
+      text-align: center;
+      padding: 0 1.5rem 3rem;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.4);
+    }
+
+    @media (max-width: 720px) {
+      .cards {
         grid-template-columns: 1fr;
-        height: auto;
+        max-width: 440px;
       }
-      .panel {
-        min-height: 55vh;
+      .card { min-height: 300px; }
+      .card-care .card-content {
+        flex-direction: column;
+        align-items: flex-start;
       }
-      .center-question {
-        top: 50%;
-        left: 50%;
-      }
-      .center-question span {
-        font-size: 0.7rem;
-        padding: 0.55rem 1.2rem;
-      }
-      .top-bar {
-        padding: 1.1rem 1.4rem;
-      }
-      .split:hover .panel,
-      .split:hover .panel:hover {
-        flex: none;
-      }
+      .top-bar { padding: 1.2rem 1.4rem; }
     }
   </style>
 </head>
@@ -241,35 +266,73 @@
   <div class="top-bar">
     <div class="top-brand">
       Quinta do Lago
-      <small>Service Concepts · POC</small>
+      <small>Services</small>
     </div>
-    <div class="top-note">Proof of Concept · Not live</div>
+    <div class="top-note">Quinta do Lago</div>
   </div>
 
-  <div class="split">
-    <!-- Q Landscape -->
-    <a href="q-landscape-poc.html" class="panel panel-left">
-      <div class="panel-content">
-        <div class="panel-label">Outdoor Living</div>
+  <div class="intro">
+    <h1>Which experience do you want to explore?</h1>
+    <p>Dedicated services for your property — and a complete care package when you want everything coordinated.</p>
+  </div>
+
+  <div class="cards">
+    <a href="q-landscape-poc.html" class="card card-1">
+      <div class="card-bg"></div>
+      <div class="card-overlay"></div>
+      <div class="card-content">
+        <div class="card-label">Outdoor Living</div>
         <h2>Q Landscape</h2>
-        <p>Design, construction and ongoing care for exceptional outdoor spaces. A trusted partner from first concept to continuous maintenance.</p>
-        <span class="panel-cta">Enter prototype →</span>
+        <p>Design, construction and ongoing garden care. A long-term partner for exceptional outdoor spaces.</p>
+        <span class="card-cta">Explore →</span>
       </div>
     </a>
 
-    <!-- VigiQuinta -->
-    <a href="vigiquinta-poc.html" class="panel panel-right">
-      <div class="panel-content">
-        <div class="panel-label">Security & Protection</div>
+    <a href="vigiquinta-poc.html" class="card card-2">
+      <div class="card-bg"></div>
+      <div class="card-overlay"></div>
+      <div class="card-content">
+        <div class="card-label">Security & Protection</div>
         <h2>VigiQuinta</h2>
-        <p>Advanced security systems, 24/7 monitoring and technical maintenance. Long-term protection for people and properties.</p>
-        <span class="panel-cta">Enter prototype →</span>
+        <p>Systems, 24/7 monitoring and technical maintenance. Security as an ongoing relationship.</p>
+        <span class="card-cta">Explore →</span>
+      </div>
+    </a>
+
+    <!-- Property Management - DISABLED -->
+    <div class="card card-3 disabled">
+      <div class="card-bg"></div>
+      <div class="card-overlay"></div>
+      <div class="card-content">
+        <div class="coming-soon">Coming soon</div>
+        <div class="card-label">Property Services</div>
+        <h2>Property Management</h2>
+        <p>Clube da Quinta — full property management and guest services for owners in Quinta do Lago.</p>
+        <span class="card-cta">Details coming soon</span>
+      </div>
+    </div>
+
+    <!-- Spacer / empty to keep grid balanced if needed, or leave 3 + care full width -->
+    <div style="display:none;"></div>
+  </div>
+
+  <!-- QDL Care featured -->
+  <div class="care-row">
+    <a href="qdl-care-poc.html" class="card card-care">
+      <div class="card-overlay"></div>
+      <div class="card-content">
+        <div class="text-block">
+          <div class="card-label">Complete Ecosystem</div>
+          <h2>QDL Care</h2>
+          <p>Combine Landscape, Security and Property Management. Higher cashback, better lifestyle access, and one coordinated relationship for your whole property.</p>
+        </div>
+        <span class="card-cta">I want the full package →</span>
       </div>
     </a>
   </div>
 
-  <div class="center-question">
-    <span>Which path will you take?</span>
+  <div class="footer-note">
+    Q Landscape · VigiQuinta · Clube da Quinta
   </div>
 
 </body>
