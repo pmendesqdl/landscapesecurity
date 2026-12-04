@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quinta do Lago Services — Concept Prototypes</title>
+  <meta name="description" content="Proof of concept micro-sites for Q Landscape and VigiQuinta / Team 6." />
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --forest: #1c2b1c;
+      --forest-deep: #121c12;
+      --charcoal: #0f1215;
+      --warm: #c4a574;
+      --cream: #f8f5f0;
+      --white: #ffffff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: 'Outfit', system-ui, sans-serif;
+      height: 100vh;
+      overflow: hidden;
+      background: #000;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      height: 100vh;
+      position: relative;
+    }
+
+    .panel {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      transition: flex 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: pointer;
+      text-decoration: none;
+      color: var(--white);
+    }
+
+    .panel::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: inherit;
+      transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 0;
+    }
+
+    .panel:hover::before {
+      transform: scale(1.06);
+    }
+
+    .panel-left {
+      background:
+        linear-gradient(160deg, rgba(18,28,18,0.88) 0%, rgba(28,43,28,0.7) 100%),
+        url('https://d14k3pdvyik68f.cloudfront.net/uploads/media/3636d936d199b9978e1150fdaa64b40a.png') center/cover no-repeat;
+    }
+
+    .panel-right {
+      background:
+        linear-gradient(160deg, rgba(15,18,21,0.9) 0%, rgba(26,31,36,0.75) 100%),
+        url('https://d14k3pdvyik68f.cloudfront.net/uploads/media/c85c886ee0113410b3427869d451b29b_umPU4qd.jpg') center/cover no-repeat;
+    }
+
+    .panel-content {
+      position: relative;
+      z-index: 2;
+      padding: 2rem;
+      max-width: 420px;
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .panel:hover .panel-content {
+      transform: translateY(-8px);
+    }
+
+    .panel-label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--warm);
+      margin-bottom: 1.2rem;
+      opacity: 0.95;
+    }
+
+    .panel h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.4rem, 4.5vw, 3.4rem);
+      font-weight: 600;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .panel p {
+      font-size: 1.05rem;
+      font-weight: 300;
+      opacity: 0.88;
+      margin-bottom: 2rem;
+      line-height: 1.55;
+    }
+
+    .panel-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.8rem;
+      border: 1.5px solid rgba(255,255,255,0.45);
+      border-radius: 60px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.35s ease;
+      background: transparent;
+      color: var(--white);
+    }
+
+    .panel:hover .panel-cta {
+      background: var(--warm);
+      border-color: var(--warm);
+      color: var(--forest-deep);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(196, 165, 116, 0.35);
+    }
+
+    /* Center divider question */
+    .center-question {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+      pointer-events: none;
+      text-align: center;
+    }
+
+    .center-question span {
+      display: inline-block;
+      background: rgba(0,0,0,0.55);
+      backdrop-filter: blur(12px);
+      padding: 0.7rem 1.6rem;
+      border-radius: 50px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.9);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    /* Top brand */
+    .top-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.4rem 2.2rem;
+      pointer-events: none;
+    }
+
+    .top-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.9);
+      letter-spacing: 0.04em;
+    }
+
+    .top-brand small {
+      display: block;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      opacity: 0.6;
+      margin-top: 0.15rem;
+    }
+
+    .top-note {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.55);
+      letter-spacing: 0.04em;
+    }
+
+    /* Hover expand effect */
+    .split:hover .panel {
+      flex: 0.92;
+    }
+    .split:hover .panel:hover {
+      flex: 1.18;
+    }
+
+    /* Mobile */
+    @media (max-width: 780px) {
+      body { overflow: auto; height: auto; }
+      .split {
+        grid-template-columns: 1fr;
+        height: auto;
+      }
+      .panel {
+        min-height: 55vh;
+      }
+      .center-question {
+        top: 50%;
+        left: 50%;
+      }
+      .center-question span {
+        font-size: 0.7rem;
+        padding: 0.55rem 1.2rem;
+      }
+      .top-bar {
+        padding: 1.1rem 1.4rem;
+      }
+      .split:hover .panel,
+      .split:hover .panel:hover {
+        flex: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="top-brand">
+      Quinta do Lago
+      <small>Service Concepts · POC</small>
+    </div>
+    <div class="top-note">Proof of Concept · Not live</div>
+  </div>
+
+  <div class="split">
+    <!-- Q Landscape -->
+    <a href="q-landscape-poc.html" class="panel panel-left">
+      <div class="panel-content">
+        <div class="panel-label">Outdoor Living</div>
+        <h2>Q Landscape</h2>
+        <p>Design, construction and ongoing care for exceptional outdoor spaces. A trusted partner from first concept to continuous maintenance.</p>
+        <span class="panel-cta">Enter prototype →</span>
+      </div>
+    </a>
+
+    <!-- VigiQuinta -->
+    <a href="vigiquinta-poc.html" class="panel panel-right">
+      <div class="panel-content">
+        <div class="panel-label">Security & Protection</div>
+        <h2>VigiQuinta</h2>
+        <p>Advanced security systems, 24/7 monitoring and technical maintenance. Long-term protection for people and properties.</p>
+        <span class="panel-cta">Enter prototype →</span>
+      </div>
+    </a>
+  </div>
+
+  <div class="center-question">
+    <span>Which path will you take?</span>
+  </div>
+
+</body>
+</html>

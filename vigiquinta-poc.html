@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VigiQuinta — Trusted Security for Quinta do Lago</title>
+  <meta name="description" content="Team 6 – VigiQuinta provides advanced security systems, 24/7 monitoring and technical maintenance for properties in Quinta do Lago and the Algarve. A long-term partner in protection." />
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --charcoal: #0f1215;
+      --charcoal-mid: #1a1f24;
+      --slate: #2a3138;
+      --sage: #3d5a4c;
+      --sage-light: #4f7362;
+      --cream: #f6f4f0;
+      --sand: #ebe7e0;
+      --stone: #d4cfc6;
+      --warm: #b8a07a;
+      --warm-dark: #9a835f;
+      --ink: #15191d;
+      --muted: #5c656e;
+      --white: #ffffff;
+      --radius: 14px;
+      --shadow: 0 28px 56px -18px rgba(15, 18, 21, 0.28);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Outfit', system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+
+    .container { width: min(1140px, 92%); margin-inline: auto; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(38px);
+      transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.on { opacity: 1; transform: none; }
+    .d1 { transition-delay: 0.1s; }
+    .d2 { transition-delay: 0.2s; }
+    .d3 { transition-delay: 0.3s; }
+
+    /* Header */
+    .header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 1.15rem 0;
+      transition: all 0.4s ease;
+    }
+    .header.scrolled {
+      background: rgba(15, 18, 21, 0.97);
+      backdrop-filter: blur(16px);
+      padding: 0.8rem 0;
+      box-shadow: 0 4px 28px rgba(0,0,0,0.3);
+    }
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; font-weight: 700; color: var(--white);
+    }
+    .logo em { color: var(--warm); font-style: normal; }
+    .nav { display: flex; gap: 2.1rem; align-items: center; }
+    .nav a {
+      color: rgba(255,255,255,0.88); font-size: 0.9rem; font-weight: 450;
+      transition: color 0.25s; position: relative;
+    }
+    .nav a:hover { color: var(--warm); }
+    .nav a::after {
+      content: ''; position: absolute; bottom: -5px; left: 0;
+      width: 0; height: 1.5px; background: var(--warm);
+      transition: width 0.3s ease;
+    }
+    .nav a:hover::after { width: 100%; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      padding: 0.95rem 1.85rem; border-radius: 60px;
+      font-weight: 500; font-size: 0.95rem;
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: pointer; border: none; font-family: inherit;
+    }
+    .btn-warm {
+      background: var(--warm); color: var(--charcoal);
+    }
+    .btn-warm:hover {
+      background: var(--warm-dark); transform: translateY(-3px);
+      box-shadow: 0 14px 32px rgba(184, 160, 122, 0.35);
+    }
+    .btn-ghost {
+      background: transparent; color: var(--white);
+      border: 1.5px solid rgba(255,255,255,0.4);
+    }
+    .btn-ghost:hover {
+      border-color: var(--warm); color: var(--warm);
+      background: rgba(184,160,122,0.08);
+    }
+    .btn-dark {
+      background: var(--charcoal-mid); color: var(--white);
+    }
+    .btn-dark:hover {
+      background: var(--slate); transform: translateY(-3px);
+      box-shadow: 0 14px 32px rgba(15, 18, 21, 0.35);
+    }
+    .menu-toggle { display: none; background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer; }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      position: relative; color: var(--white);
+      background:
+        linear-gradient(155deg, rgba(15,18,21,0.85) 0%, rgba(26,31,36,0.6) 50%, rgba(15,18,21,0.78) 100%),
+        url('https://d14k3pdvyik68f.cloudfront.net/uploads/media/c85c886ee0113410b3427869d451b29b_umPU4qd.jpg') center/cover no-repeat;
+      background-attachment: fixed;
+    }
+    .hero-content { max-width: 700px; padding-top: 5.5rem; }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      font-size: 0.8rem; font-weight: 500; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--warm); margin-bottom: 1.5rem;
+      animation: up 0.9s ease both;
+    }
+    .hero-eyebrow::before {
+      content: ''; width: 28px; height: 1.5px; background: var(--warm);
+    }
+    .hero h1 {
+      font-size: clamp(2.9rem, 6.5vw, 4.5rem);
+      margin-bottom: 1.3rem; animation: up 0.9s 0.1s ease both;
+    }
+    .hero h1 span { color: var(--warm); }
+    .hero-lead {
+      font-size: 1.2rem; font-weight: 300; opacity: 0.92;
+      max-width: 520px; margin-bottom: 1.8rem;
+      animation: up 0.9s 0.2s ease both;
+    }
+    .hero-stats {
+      display: flex; gap: 2.2rem; margin-bottom: 2.4rem;
+      animation: up 0.9s 0.25s ease both; flex-wrap: wrap;
+    }
+    .hero-stat strong {
+      display: block; font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; color: var(--warm); font-weight: 600;
+    }
+    .hero-stat span { font-size: 0.85rem; opacity: 0.75; }
+    .hero-actions {
+      display: flex; flex-wrap: wrap; gap: 1rem;
+      animation: up 0.9s 0.3s ease both;
+    }
+    @keyframes up {
+      from { opacity: 0; transform: translateY(32px); }
+      to { opacity: 1; transform: none; }
+    }
+    .hero-scroll {
+      position: absolute; bottom: 2.2rem; left: 50%; transform: translateX(-50%);
+      font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
+      color: rgba(255,255,255,0.5); display: flex; flex-direction: column;
+      align-items: center; gap: 0.5rem;
+    }
+    .hero-scroll span {
+      width: 1px; height: 42px; background: rgba(255,255,255,0.3);
+      animation: pulse 2.2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.2; transform: scaleY(0.5); }
+      50% { opacity: 1; transform: scaleY(1); }
+    }
+
+    /* Trust */
+    .trust {
+      background: var(--charcoal); color: rgba(255,255,255,0.72);
+      padding: 1.7rem 0;
+    }
+    .trust-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;
+      text-align: center;
+    }
+    .trust-item strong {
+      display: block; font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem; color: var(--warm); font-weight: 600; margin-bottom: 0.2rem;
+    }
+    .trust-item span { font-size: 0.85rem; }
+
+    section { padding: 6.2rem 0; }
+    .label {
+      display: inline-block; font-size: 0.78rem; font-weight: 550;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--warm-dark); margin-bottom: 0.7rem;
+    }
+    .title {
+      font-size: clamp(2.15rem, 4vw, 3rem);
+      color: var(--charcoal); margin-bottom: 1.1rem;
+    }
+    .lead { font-size: 1.12rem; color: var(--muted); max-width: 560px; }
+
+    /* Position */
+    .position {
+      background: var(--white); text-align: center; padding: 5.2rem 0;
+    }
+    .position .title { max-width: 760px; margin-inline: auto; }
+    .position .lead { margin: 0 auto; max-width: 600px; }
+
+    /* Services */
+    .services { background: var(--cream); }
+    .services-intro { text-align: center; max-width: 640px; margin: 0 auto 3.6rem; }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem;
+    }
+    .svc {
+      background: var(--white); border-radius: var(--radius); overflow: hidden;
+      display: grid; grid-template-columns: 1fr 1.2fr;
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s;
+    }
+    .svc:hover {
+      transform: translateY(-8px); box-shadow: var(--shadow);
+    }
+    .svc-img {
+      min-height: 260px; background-size: cover; background-position: center;
+      transition: transform 0.8s ease;
+    }
+    .svc:hover .svc-img { transform: scale(1.05); }
+    .svc-img-wrap { overflow: hidden; }
+    .svc-body { padding: 1.9rem 1.9rem 1.9rem 1.7rem; display: flex; flex-direction: column; justify-content: center; }
+    .svc-body h3 {
+      font-size: 1.55rem; color: var(--charcoal); margin-bottom: 0.65rem;
+    }
+    .svc-body p {
+      font-size: 0.94rem; color: var(--muted); margin-bottom: 1.3rem; flex-grow: 1;
+    }
+    .svc-cta {
+      font-weight: 500; font-size: 0.9rem; color: var(--sage);
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      transition: gap 0.25s, color 0.25s;
+    }
+    .svc-cta:hover { color: var(--warm-dark); gap: 0.65rem; }
+
+    /* Approach */
+    .approach { background: var(--charcoal); color: var(--white); }
+    .approach .label { color: var(--warm); }
+    .approach .title { color: var(--white); }
+    .approach .lead { color: rgba(255,255,255,0.68); }
+    .approach-steps {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4rem;
+      margin-top: 3.4rem; counter-reset: step;
+    }
+    .step {
+      padding: 1.7rem 1.3rem; border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius); background: rgba(255,255,255,0.03);
+      transition: background 0.35s, border-color 0.35s;
+    }
+    .step:hover {
+      background: rgba(255,255,255,0.06);
+      border-color: rgba(184,160,122,0.35);
+    }
+    .step::before {
+      counter-increment: step;
+      content: "0" counter(step);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.3rem; font-weight: 600; color: var(--warm);
+      display: block; margin-bottom: 0.9rem; opacity: 0.9;
+    }
+    .step h4 { font-size: 1.2rem; margin-bottom: 0.5rem; color: var(--white); }
+    .step p { font-size: 0.9rem; color: rgba(255,255,255,0.62); }
+
+    /* Why stay */
+    .partner { background: var(--sand); }
+    .partner-grid {
+      display: grid; grid-template-columns: 1.1fr 1fr; gap: 4.2rem; align-items: center;
+    }
+    .partner-points { margin-top: 1.9rem; display: flex; flex-direction: column; gap: 1.25rem; }
+    .point {
+      display: flex; gap: 1.1rem; align-items: flex-start;
+    }
+    .point-icon {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: var(--charcoal); color: var(--warm);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; font-size: 1rem; font-weight: 500;
+    }
+    .point strong { display: block; font-size: 1.05rem; color: var(--charcoal); margin-bottom: 0.2rem; }
+    .point p { font-size: 0.92rem; color: var(--muted); margin: 0; }
+    .partner-visual {
+      border-radius: var(--radius); overflow: hidden; height: 460px;
+      background: url('https://d14k3pdvyik68f.cloudfront.net/uploads/media/6d8dc8685a0535596b76dcc48aea6d56_qqLmhSc.jpg') center/cover;
+    }
+
+    /* CTA */
+    .cta {
+      background:
+        linear-gradient(145deg, rgba(15,18,21,0.92), rgba(42,49,56,0.85)),
+        url('https://d14k3pdvyik68f.cloudfront.net/uploads/media/c85c886ee0113410b3427869d451b29b_umPU4qd.jpg') center/cover fixed;
+      color: white; text-align: center; padding: 6.2rem 0;
+    }
+    .cta h2 { font-size: clamp(2.15rem, 4vw, 2.9rem); margin-bottom: 1rem; }
+    .cta p { font-size: 1.12rem; opacity: 0.88; max-width: 480px; margin: 0 auto 2.2rem; }
+
+    /* Contact */
+    .contact { background: var(--white); }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1.2fr; gap: 4.2rem; align-items: start;
+    }
+    .contact-info h3 { font-size: 1.85rem; color: var(--charcoal); margin-bottom: 1rem; }
+    .contact-info > p { color: var(--muted); margin-bottom: 2.3rem; }
+    .contact-details { display: flex; flex-direction: column; gap: 1.35rem; }
+    .c-item { display: flex; gap: 1rem; align-items: flex-start; }
+    .c-item .ico {
+      width: 44px; height: 44px; background: var(--charcoal); color: var(--warm);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; font-size: 1.1rem; transition: transform 0.3s;
+    }
+    .c-item:hover .ico { transform: scale(1.08); }
+    .c-item strong { display: block; font-size: 0.9rem; color: var(--charcoal); margin-bottom: 0.15rem; }
+    .c-item span { font-size: 0.95rem; color: var(--muted); }
+
+    .form-card {
+      background: var(--cream); padding: 2.6rem; border-radius: var(--radius);
+      box-shadow: var(--shadow); transition: box-shadow 0.35s;
+    }
+    .form-card:focus-within { box-shadow: 0 32px 64px -16px rgba(15,18,21,0.25); }
+    .fg { margin-bottom: 1.15rem; }
+    .fg label {
+      display: block; font-size: 0.85rem; font-weight: 500;
+      margin-bottom: 0.4rem; color: var(--charcoal);
+    }
+    .fg input, .fg select, .fg textarea {
+      width: 100%; padding: 0.95rem 1.15rem;
+      border: 1.5px solid var(--stone); border-radius: 10px;
+      font-family: inherit; font-size: 0.95rem;
+      background: var(--white); transition: border-color 0.25s, box-shadow 0.25s;
+    }
+    .fg input:focus, .fg select:focus, .fg textarea:focus {
+      outline: none; border-color: var(--sage);
+      box-shadow: 0 0 0 3px rgba(61, 90, 76, 0.12);
+    }
+    .fr { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-note { font-size: 0.8rem; color: var(--muted); margin-top: 1.1rem; text-align: center; }
+
+    /* Footer */
+    .footer {
+      background: var(--charcoal); color: rgba(255,255,255,0.62);
+      padding: 3.8rem 0 2.2rem;
+    }
+    .footer-top {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      flex-wrap: wrap; gap: 2rem; margin-bottom: 3rem;
+      padding-bottom: 2.4rem; border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .footer-brand .logo { margin-bottom: 0.8rem; }
+    .footer-brand p { max-width: 300px; font-size: 0.9rem; }
+    .footer-links { display: flex; gap: 3.4rem; }
+    .footer-col h5 {
+      color: white; font-size: 0.88rem; font-weight: 550;
+      margin-bottom: 1rem; letter-spacing: 0.03em;
+    }
+    .footer-col a {
+      display: block; font-size: 0.9rem; margin-bottom: 0.5rem;
+      transition: color 0.25s, transform 0.25s;
+    }
+    .footer-col a:hover { color: var(--warm); transform: translateX(3px); }
+    .footer-bottom {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem; font-size: 0.85rem;
+    }
+
+    .sticky {
+      position: fixed; bottom: 1.6rem; right: 1.6rem; z-index: 90;
+      opacity: 0; transform: translateY(24px) scale(0.94);
+      transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+    }
+    .sticky.show {
+      opacity: 1; transform: none; pointer-events: auto;
+    }
+
+    @media (max-width: 980px) {
+      .nav { display: none; }
+      .menu-toggle { display: block; }
+      .trust-grid { grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+      .services-grid { grid-template-columns: 1fr; }
+      .svc { grid-template-columns: 1fr; }
+      .svc-img { min-height: 210px; }
+      .approach-steps { grid-template-columns: 1fr 1fr; }
+      .partner-grid { grid-template-columns: 1fr; }
+      .partner-visual { height: 320px; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .fr { grid-template-columns: 1fr; }
+      .hero, .cta { background-attachment: scroll; }
+    }
+    @media (max-width: 560px) {
+      .trust-grid { grid-template-columns: 1fr; }
+      .approach-steps { grid-template-columns: 1fr; }
+      .hero-actions { flex-direction: column; }
+      .hero-actions .btn { width: 100%; }
+      .hero-stats { gap: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="#" class="logo">Vigi<em>Quinta</em></a>
+      <nav class="nav">
+        <a href="#services">Services</a>
+        <a href="#approach">Our Approach</a>
+        <a href="#why">Why Us</a>
+        <a href="#contact">Contact</a>
+        <a href="#contact" class="btn btn-warm" style="padding: 0.6rem 1.35rem; font-size: 0.85rem;">Request a Consultation</a>
+      </nav>
+      <button class="menu-toggle" aria-label="Menu">☰</button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-eyebrow">Team 6 · Quinta do Lago</div>
+        <h1>The trusted security<br>of Quinta do Lago</h1>
+        <p class="hero-lead">Advanced protection. Rapid response. Total peace of mind. For over 30 years, Team 6 – VigiQuinta has been the dedicated security partner of Quinta do Lago.</p>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <strong>3–6 min</strong>
+            <span>Typical response time</span>
+          </div>
+          <div class="hero-stat">
+            <strong>24/7</strong>
+            <span>Monitoring, every day</span>
+          </div>
+          <div class="hero-stat">
+            <strong>30+</strong>
+            <span>Years of local expertise</span>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-warm">Talk to our team</a>
+          <a href="#services" class="btn btn-ghost">Explore services</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll">Scroll<span></span></div>
+  </section>
+
+  <!-- TRUST -->
+  <div class="trust">
+    <div class="container">
+      <div class="trust-grid">
+        <div class="trust-item">
+          <strong>24/7 Monitoring</strong>
+          <span>365 days a year</span>
+        </div>
+        <div class="trust-item">
+          <strong>Rapid Response</strong>
+          <span>3–6 minutes typical</span>
+        </div>
+        <div class="trust-item">
+          <strong>Local Expertise</strong>
+          <span>Over 30 years in Quinta</span>
+        </div>
+        <div class="trust-item">
+          <strong>Discreet & Trusted</strong>
+          <span>Confidential by design</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POSITION -->
+  <section class="position">
+    <div class="container reveal">
+      <span class="label">What we stand for</span>
+      <h2 class="title">Security is not a one-off installation.<br>It is an ongoing commitment.</h2>
+      <p class="lead">We design, install, monitor and maintain the systems that protect your home and family — so protection remains effective long after the equipment is in place.</p>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="services-intro reveal">
+        <span class="label">How we protect</span>
+        <h2 class="title">Four pillars of protection</h2>
+        <p class="lead" style="margin: 0 auto;">From the first technical assessment to continuous monitoring and maintenance, each service is designed to work alone or as part of a complete security relationship.</p>
+      </div>
+
+      <div class="services-grid">
+        <article class="svc reveal">
+          <div class="svc-img-wrap">
+            <div class="svc-img" style="background-image:url('https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=800&q=85')"></div>
+          </div>
+          <div class="svc-body">
+            <h3>Security System Installation</h3>
+            <p>State-of-the-art alarms, CCTV, access control and networking, tailored to your property and lifestyle. Systems that integrate discreetly and meet the highest technical standards.</p>
+            <a href="#contact" class="svc-cta" data-service="installation">Request a security assessment →</a>
+          </div>
+        </article>
+
+        <article class="svc reveal d1">
+          <div class="svc-img-wrap">
+            <div class="svc-img" style="background-image:url('https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=800&q=85')"></div>
+          </div>
+          <div class="svc-body">
+            <h3>Alarm & CCTV Monitoring</h3>
+            <p>Continuous electronic surveillance with 24/7 oversight from one of the most advanced monitoring centres in Portugal. Professional response when it matters.</p>
+            <a href="#contact" class="svc-cta" data-service="monitoring">Explore monitoring solutions →</a>
+          </div>
+        </article>
+
+        <article class="svc reveal">
+          <div class="svc-img-wrap">
+            <div class="svc-img" style="background-image:url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=85')"></div>
+          </div>
+          <div class="svc-body">
+            <h3>Maintenance & Technical Assistance</h3>
+            <p>Scheduled inspections, servicing and rapid technical support so your systems remain reliable. Preventive care that extends equipment life and minimises downtime.</p>
+            <a href="#contact" class="svc-cta" data-service="maintenance">Enquire about maintenance →</a>
+          </div>
+        </article>
+
+        <article class="svc reveal d1">
+          <div class="svc-img-wrap">
+            <div class="svc-img" style="background-image:url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=85')"></div>
+          </div>
+          <div class="svc-body">
+            <h3>Personal SOS & GPS</h3>
+            <p>Customisable personal safety solutions with SOS button, GPS/GSM tracking, fall detection and two-way communication — monitored 24/7 by our control room.</p>
+            <a href="#contact" class="svc-cta" data-service="sos">Speak about personal safety →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPROACH -->
+  <section class="approach" id="approach">
+    <div class="container">
+      <div class="reveal" style="max-width: 600px;">
+        <span class="label">How we work</span>
+        <h2 class="title">From assessment to continuous protection</h2>
+        <p class="lead">Not every client needs every stage. Some arrive for a new system. Others already have equipment and want professional monitoring or maintenance. The path is flexible; the standard is the same.</p>
+      </div>
+
+      <div class="approach-steps">
+        <div class="step reveal">
+          <h4>Understand the property</h4>
+          <p>We assess the site, the lifestyle and the real risks so the solution fits the home, not the other way around.</p>
+        </div>
+        <div class="step reveal d1">
+          <h4>Design & install</h4>
+          <p>Bespoke technical solutions installed to the highest standards, integrated discreetly into the architecture.</p>
+        </div>
+        <div class="step reveal d2">
+          <h4>Monitor continuously</h4>
+          <p>24/7 oversight from a professional control room, ready to respond when an event is detected.</p>
+        </div>
+        <div class="step reveal d3">
+          <h4>Maintain & support</h4>
+          <p>Preventive maintenance and rapid technical assistance so protection remains effective over time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="partner" id="why">
+    <div class="container">
+      <div class="partner-grid">
+        <div class="reveal">
+          <span class="label">Why clients stay</span>
+          <h2 class="title">Protection that continues after the installers leave.</h2>
+          <p style="color: var(--muted); margin-bottom: 0.4rem;">
+            Many security relationships end when the equipment is commissioned. Ours is built to last — through monitoring, maintenance and ongoing technical partnership.
+          </p>
+
+          <div class="partner-points">
+            <div class="point">
+              <div class="point-icon">①</div>
+              <div>
+                <strong>Discreet by design</strong>
+                <p>Security that protects without dominating the architecture or the atmosphere of the home.</p>
+              </div>
+            </div>
+            <div class="point">
+              <div class="point-icon">②</div>
+              <div>
+                <strong>Local knowledge, rapid response</strong>
+                <p>A team that knows Quinta do Lago and can respond in minutes when needed.</p>
+              </div>
+            </div>
+            <div class="point">
+              <div class="point-icon">③</div>
+              <div>
+                <strong>Technical continuity</strong>
+                <p>The same organisation that installs the system can monitor and maintain it — fewer handovers, clearer accountability.</p>
+              </div>
+            </div>
+            <div class="point">
+              <div class="point-icon">④</div>
+              <div>
+                <strong>Long-term partnership</strong>
+                <p>From first assessment to years of ongoing care, one trusted relationship for your property’s protection.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="partner-visual reveal d1"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="container reveal">
+      <h2>Ready to discuss your security needs?</h2>
+      <p>Whether you are planning a new system, reviewing monitoring, or seeking technical maintenance, the first conversation is straightforward and without pressure.</p>
+      <a href="#contact" class="btn btn-warm">Talk to our team</a>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <span class="label">Start the conversation</span>
+          <h3>Tell us what you need</h3>
+          <p>Share a few details about your property and the kind of support you are looking for. We will respond with the next practical step.</p>
+
+          <div class="contact-details">
+            <div class="c-item">
+              <div class="ico">📍</div>
+              <div>
+                <strong>Based in</strong>
+                <span>Quinta do Lago · Algarve</span>
+              </div>
+            </div>
+            <div class="c-item">
+              <div class="ico">✉️</div>
+              <div>
+                <strong>Email</strong>
+                <span>Via Quinta do Lago services</span>
+              </div>
+            </div>
+            <div class="c-item">
+              <div class="ico">📞</div>
+              <div>
+                <strong>Response</strong>
+                <span>Typical 3–6 minutes · 24/7 monitoring</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-card reveal d1">
+          <form id="contactForm" onsubmit="handleSubmit(event)">
+            <div class="fr">
+              <div class="fg">
+                <label for="name">Name *</label>
+                <input type="text" id="name" name="name" required placeholder="Your name">
+              </div>
+              <div class="fg">
+                <label for="email">Email *</label>
+                <input type="email" id="email" name="email" required placeholder="email@example.com">
+              </div>
+            </div>
+            <div class="fg">
+              <label for="phone">Telephone</label>
+              <input type="tel" id="phone" name="phone" placeholder="+351 ...">
+            </div>
+            <div class="fg">
+              <label for="service">What are you interested in? *</label>
+              <select id="service" name="service" required>
+                <option value="">Please select</option>
+                <option value="installation">New security system installation</option>
+                <option value="monitoring">Alarm & CCTV monitoring</option>
+                <option value="maintenance">Maintenance & technical assistance</option>
+                <option value="sos">Personal SOS / GPS solution</option>
+                <option value="upgrade">Upgrade of existing system</option>
+                <option value="other">Something else</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label for="existing">Do you already have a system installed?</label>
+              <select id="existing" name="existing">
+                <option value="">Prefer not to say</option>
+                <option value="yes">Yes</option>
+                <option value="no">No</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label for="location">Property location (optional)</label>
+              <input type="text" id="location" name="location" placeholder="e.g. Quinta do Lago, Vale do Lobo, Almancil">
+            </div>
+            <div class="fg">
+              <label for="message">A little more about your needs</label>
+              <textarea id="message" name="message" rows="3" placeholder="Tell us briefly what you have in mind..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-warm" style="width:100%;">Send Enquiry</button>
+            <p class="form-note">Proof of concept — this form does not send real data. Final version will respect GDPR and feed into CRM where available. Never share system codes or access credentials via this form.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="logo">Vigi<em>Quinta</em></div>
+          <p>Team 6 – VigiQuinta. The trusted security partner of Quinta do Lago. Advanced protection, rapid response, continuous care.</p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <h5>Explore</h5>
+            <a href="#services">Services</a>
+            <a href="#approach">Our Approach</a>
+            <a href="#why">Why Us</a>
+            <a href="#contact">Contact</a>
+          </div>
+          <div class="footer-col">
+            <h5>Services</h5>
+            <a href="#services">System Installation</a>
+            <a href="#services">Monitoring</a>
+            <a href="#services">Maintenance</a>
+            <a href="#services">Personal SOS</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Team 6 – VigiQuinta · Quinta do Lago</span>
+        <span>Concept prototype · Not the live website</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="sticky" id="sticky">
+    <a href="#contact" class="btn btn-warm">Talk to our team</a>
+  </div>
+
+  <script>
+    const header = document.getElementById('header');
+    const sticky = document.getElementById('sticky');
+
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 60);
+      sticky.classList.toggle('show', window.scrollY > 700);
+    }, { passive: true });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); });
+    }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    document.querySelectorAll('[data-service]').forEach(link => {
+      link.addEventListener('click', () => {
+        const sel = document.getElementById('service');
+        if (sel) sel.value = link.dataset.service;
+      });
+    });
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('button[type="submit"]');
+      const orig = btn.textContent;
+      btn.textContent = 'Enquiry received ✓';
+      btn.style.background = '#2a3138';
+      btn.style.color = '#fff';
+      setTimeout(() => {
+        btn.textContent = orig;
+        btn.style.background = '';
+        btn.style.color = '';
+        e.target.reset();
+      }, 2800);
+    }
+  </script>
+</body>
+</html>
