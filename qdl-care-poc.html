@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QDL Care — Complete Property Care | Quinta do Lago</title>
+  <meta name="description" content="One trusted ecosystem for your property. Combine Q Landscape, VigiQuinta and Clube da Quinta Property Management for maximum peace of mind, cashback and lifestyle benefits." />
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --forest: #1c2b1c;
+      --forest-deep: #121c12;
+      --charcoal: #0f1215;
+      --sage: #3d5a4c;
+      --cream: #f8f5f0;
+      --sand: #efe9df;
+      --stone: #d9cfc0;
+      --warm: #c4a574;
+      --warm-dark: #a88b4f;
+      --gold: #d4af37;
+      --ink: #1a211a;
+      --muted: #5a6a5a;
+      --white: #ffffff;
+      --radius: 16px;
+      --shadow: 0 28px 56px -18px rgba(18, 28, 18, 0.2);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Outfit', system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+
+    .container { width: min(1140px, 92%); margin-inline: auto; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.on { opacity: 1; transform: none; }
+    .d1 { transition-delay: 0.1s; }
+    .d2 { transition-delay: 0.2s; }
+    .d3 { transition-delay: 0.3s; }
+
+    /* Header */
+    .header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 1.15rem 0;
+      transition: all 0.4s ease;
+    }
+    .header.scrolled {
+      background: rgba(18, 28, 18, 0.97);
+      backdrop-filter: blur(16px);
+      padding: 0.8rem 0;
+      box-shadow: 0 4px 28px rgba(0,0,0,0.25);
+    }
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem; font-weight: 700; color: var(--white);
+    }
+    .logo em { color: var(--warm); font-style: normal; }
+    .nav { display: flex; gap: 2rem; align-items: center; }
+    .nav a {
+      color: rgba(255,255,255,0.88); font-size: 0.9rem; font-weight: 450;
+      transition: color 0.25s;
+    }
+    .nav a:hover { color: var(--warm); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      padding: 0.95rem 1.85rem; border-radius: 60px;
+      font-weight: 500; font-size: 0.95rem;
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: pointer; border: none; font-family: inherit;
+    }
+    .btn-warm {
+      background: var(--warm); color: var(--forest-deep);
+    }
+    .btn-warm:hover {
+      background: var(--warm-dark); transform: translateY(-3px);
+      box-shadow: 0 14px 32px rgba(196, 165, 116, 0.4);
+    }
+    .btn-ghost {
+      background: transparent; color: var(--white);
+      border: 1.5px solid rgba(255,255,255,0.4);
+    }
+    .btn-ghost:hover {
+      border-color: var(--warm); color: var(--warm);
+    }
+    .btn-dark {
+      background: var(--forest); color: var(--white);
+    }
+    .btn-dark:hover {
+      background: #2a3d2a; transform: translateY(-3px);
+    }
+    .menu-toggle { display: none; background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer; }
+
+    /* Hero */
+    .hero {
+      min-height: 92vh;
+      display: flex; align-items: center;
+      position: relative; color: var(--white);
+      background:
+        linear-gradient(155deg, rgba(18,28,18,0.88) 0%, rgba(28,43,28,0.65) 55%, rgba(18,28,18,0.8) 100%),
+        url('https://d14k3pdvyik68f.cloudfront.net/uploads/media/3636d936d199b9978e1150fdaa64b40a.png') center/cover no-repeat;
+      background-attachment: fixed;
+    }
+    .hero-content { max-width: 720px; padding-top: 5rem; }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      font-size: 0.78rem; font-weight: 500; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--warm); margin-bottom: 1.4rem;
+      animation: up 0.9s ease both;
+    }
+    .hero-eyebrow::before {
+      content: ''; width: 28px; height: 1.5px; background: var(--warm);
+    }
+    .hero h1 {
+      font-size: clamp(2.8rem, 6vw, 4.3rem);
+      margin-bottom: 1.3rem; animation: up 0.9s 0.1s ease both;
+    }
+    .hero h1 span { color: var(--warm); }
+    .hero-lead {
+      font-size: 1.2rem; font-weight: 300; opacity: 0.92;
+      max-width: 540px; margin-bottom: 2.4rem;
+      animation: up 0.9s 0.2s ease both;
+    }
+    .hero-actions {
+      display: flex; flex-wrap: wrap; gap: 1rem;
+      animation: up 0.9s 0.3s ease both;
+    }
+    @keyframes up {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    section { padding: 5.8rem 0; }
+    .label {
+      display: inline-block; font-size: 0.78rem; font-weight: 550;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--warm-dark); margin-bottom: 0.7rem;
+    }
+    .title {
+      font-size: clamp(2.1rem, 4vw, 2.95rem);
+      color: var(--forest); margin-bottom: 1.1rem;
+    }
+    .lead { font-size: 1.12rem; color: var(--muted); max-width: 560px; }
+
+    /* Promise */
+    .promise {
+      background: var(--white); text-align: center; padding: 5rem 0;
+    }
+    .promise .title { max-width: 780px; margin-inline: auto; }
+    .promise .lead { margin: 0 auto 2.5rem; max-width: 620px; }
+
+    .promise-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem;
+      max-width: 980px; margin: 0 auto;
+    }
+    .promise-card {
+      background: var(--cream); border-radius: var(--radius); padding: 2rem 1.6rem;
+      transition: transform 0.4s ease, box-shadow 0.4s;
+    }
+    .promise-card:hover {
+      transform: translateY(-6px); box-shadow: var(--shadow);
+    }
+    .promise-card .icon {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: var(--forest); color: var(--warm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; margin: 0 auto 1.2rem;
+    }
+    .promise-card h3 {
+      font-size: 1.3rem; color: var(--forest); margin-bottom: 0.6rem;
+    }
+    .promise-card p { font-size: 0.92rem; color: var(--muted); }
+
+    /* Services trio */
+    .trio { background: var(--cream); }
+    .trio-intro { text-align: center; max-width: 640px; margin: 0 auto 3.4rem; }
+    .trio-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+    }
+    .trio-card {
+      background: var(--white); border-radius: var(--radius); overflow: hidden;
+      transition: transform 0.45s ease, box-shadow 0.45s;
+    }
+    .trio-card:hover {
+      transform: translateY(-8px); box-shadow: var(--shadow);
+    }
+    .trio-img {
+      height: 200px; background-size: cover; background-position: center;
+    }
+    .trio-body { padding: 1.7rem; }
+    .trio-body h3 {
+      font-size: 1.4rem; color: var(--forest); margin-bottom: 0.55rem;
+    }
+    .trio-body p { font-size: 0.92rem; color: var(--muted); margin-bottom: 1.1rem; }
+    .trio-tag {
+      display: inline-block; font-size: 0.75rem; font-weight: 550;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--warm-dark); background: rgba(196,165,116,0.15);
+      padding: 0.3rem 0.7rem; border-radius: 40px;
+    }
+
+    /* Ladder */
+    .ladder { background: var(--forest); color: var(--white); }
+    .ladder .label { color: var(--warm); }
+    .ladder .title { color: var(--white); }
+    .ladder .lead { color: rgba(255,255,255,0.7); max-width: 580px; }
+
+    .ladder-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem;
+      margin-top: 3.4rem;
+    }
+    .tier {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius);
+      padding: 2.2rem 1.7rem;
+      position: relative;
+      transition: border-color 0.35s, background 0.35s, transform 0.35s;
+    }
+    .tier:hover {
+      background: rgba(255,255,255,0.07);
+      border-color: rgba(196,165,116,0.4);
+      transform: translateY(-6px);
+    }
+    .tier.featured {
+      background: rgba(196,165,116,0.12);
+      border-color: rgba(196,165,116,0.45);
+    }
+    .tier-badge {
+      position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+      background: var(--warm); color: var(--forest-deep);
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; padding: 0.3rem 0.9rem; border-radius: 40px;
+    }
+    .tier-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.2rem; font-weight: 600; color: var(--warm);
+      line-height: 1; margin-bottom: 0.4rem;
+    }
+    .tier h3 {
+      font-size: 1.35rem; color: var(--white); margin-bottom: 0.8rem;
+    }
+    .tier-cashback {
+      font-size: 1.8rem; font-weight: 600; color: var(--warm);
+      margin-bottom: 1.2rem;
+    }
+    .tier-cashback span {
+      font-size: 0.85rem; font-weight: 400; color: rgba(255,255,255,0.6);
+      display: block; margin-top: 0.15rem;
+    }
+    .tier ul {
+      list-style: none; margin-bottom: 1.6rem;
+    }
+    .tier li {
+      font-size: 0.9rem; color: rgba(255,255,255,0.75);
+      padding: 0.45rem 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+      display: flex; align-items: flex-start; gap: 0.55rem;
+    }
+    .tier li::before {
+      content: '✓'; color: var(--warm); font-weight: 600; flex-shrink: 0;
+    }
+    .tier .btn {
+      width: 100%; justify-content: center;
+    }
+
+    /* Lifestyle */
+    .lifestyle { background: var(--sand); }
+    .lifestyle-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+    }
+    .lifestyle-points { margin-top: 1.8rem; display: flex; flex-direction: column; gap: 1.2rem; }
+    .lp {
+      display: flex; gap: 1rem; align-items: flex-start;
+    }
+    .lp-icon {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--forest); color: var(--warm);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; font-size: 1rem;
+    }
+    .lp strong { display: block; font-size: 1.05rem; color: var(--forest); margin-bottom: 0.15rem; }
+    .lp p { font-size: 0.92rem; color: var(--muted); margin: 0; }
+
+    .lifestyle-visual {
+      border-radius: var(--radius); overflow: hidden; height: 420px;
+      background: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=85') center/cover;
+    }
+
+    /* Wallet note */
+    .wallet {
+      background: var(--white); text-align: center; padding: 4.5rem 0;
+    }
+    .wallet-box {
+      max-width: 720px; margin: 0 auto;
+      background: var(--cream); border-radius: var(--radius);
+      padding: 2.8rem 2.4rem; border: 1px solid var(--stone);
+    }
+    .wallet-box h3 {
+      font-size: 1.7rem; color: var(--forest); margin-bottom: 0.9rem;
+    }
+    .wallet-box p { color: var(--muted); margin-bottom: 1.4rem; }
+    .wallet-highlight {
+      display: inline-block; background: rgba(196,165,116,0.18);
+      color: var(--warm-dark); font-weight: 550; font-size: 0.95rem;
+      padding: 0.55rem 1.2rem; border-radius: 40px;
+    }
+
+    /* CTA */
+    .cta {
+      background:
+        linear-gradient(145deg, rgba(18,28,18,0.92), rgba(45,74,45,0.85)),
+        url('https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1600&q=85') center/cover fixed;
+      color: white; text-align: center; padding: 6rem 0;
+    }
+    .cta h2 { font-size: clamp(2.1rem, 4vw, 2.9rem); margin-bottom: 1rem; }
+    .cta p { font-size: 1.12rem; opacity: 0.9; max-width: 480px; margin: 0 auto 2.2rem; }
+
+    /* Footer */
+    .footer {
+      background: var(--forest-deep); color: rgba(255,255,255,0.62);
+      padding: 3.5rem 0 2rem;
+    }
+    .footer-bottom {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem; font-size: 0.85rem;
+    }
+
+    .sticky {
+      position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 90;
+      opacity: 0; transform: translateY(20px);
+      transition: all 0.4s ease; pointer-events: none;
+    }
+    .sticky.show { opacity: 1; transform: none; pointer-events: auto; }
+
+    @media (max-width: 900px) {
+      .nav { display: none; }
+      .menu-toggle { display: block; }
+      .promise-grid, .trio-grid, .ladder-grid { grid-template-columns: 1fr; }
+      .lifestyle-grid { grid-template-columns: 1fr; }
+      .lifestyle-visual { height: 300px; }
+      .hero { background-attachment: scroll; }
+      .cta { background-attachment: scroll; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">QDL <em>Care</em></a>
+      <nav class="nav">
+        <a href="#services">Services</a>
+        <a href="#ladder">Benefits</a>
+        <a href="#lifestyle">Lifestyle</a>
+        <a href="#contact" class="btn btn-warm" style="padding: 0.55rem 1.3rem; font-size: 0.85rem;">Request a Conversation</a>
+      </nav>
+      <button class="menu-toggle">☰</button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-eyebrow">Quinta do Lago · Concept</div>
+        <h1>One property.<br><span>Three partners.</span><br>Zero friction.</h1>
+        <p class="hero-lead">Garden, security and property management under the same trusted Quinta do Lago ecosystem. Less chasing suppliers. More time living the lifestyle you chose.</p>
+        <div class="hero-actions">
+          <a href="#ladder" class="btn btn-warm">See the value ladder</a>
+          <a href="#contact" class="btn btn-ghost">Talk to us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROMISE -->
+  <section class="promise">
+    <div class="container">
+      <div class="reveal">
+        <span class="label">The idea</span>
+        <h2 class="title">Stop managing providers.<br>Start enjoying Quinta do Lago.</h2>
+        <p class="lead">Most owners juggle separate contracts for the garden, the security system and day-to-day property needs. QDL Care brings the three core services into one coordinated relationship — so your property is looked after and your time stays yours.</p>
+      </div>
+
+      <div class="promise-grid">
+        <div class="promise-card reveal">
+          <div class="icon">①</div>
+          <h3>One conversation</h3>
+          <p>A single point of contact for outdoor care, security and property support instead of three different companies.</p>
+        </div>
+        <div class="promise-card reveal d1">
+          <div class="icon">②</div>
+          <h3>Aligned standards</h3>
+          <p>Services that already know Quinta do Lago and work to the same level of care and discretion.</p>
+        </div>
+        <div class="promise-card reveal d2">
+          <div class="icon">③</div>
+          <h3>Real continuity</h3>
+          <p>Maintenance and monitoring that continue year after year — not one-off projects that disappear.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRIO -->
+  <section class="trio" id="services">
+    <div class="container">
+      <div class="trio-intro reveal">
+        <span class="label">The three pillars</span>
+        <h2 class="title">Everything your property needs</h2>
+        <p class="lead" style="margin: 0 auto;">Each service is strong on its own. Together they remove the friction of coordinating multiple providers.</p>
+      </div>
+
+      <div class="trio-grid">
+        <article class="trio-card reveal">
+          <div class="trio-img" style="background-image:url('https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&fit=crop&w=700&q=85')"></div>
+          <div class="trio-body">
+            <h3>Q Landscape</h3>
+            <p>Design, construction and ongoing garden maintenance. Your outdoor space stays intentional and cared for.</p>
+            <span class="trio-tag">Outdoor care</span>
+          </div>
+        </article>
+        <article class="trio-card reveal d1">
+          <div class="trio-img" style="background-image:url('https://d14k3pdvyik68f.cloudfront.net/uploads/media/c85c886ee0113410b3427869d451b29b_umPU4qd.jpg')"></div>
+          <div class="trio-body">
+            <h3>VigiQuinta</h3>
+            <p>Security systems, 24/7 monitoring and technical maintenance. Protection that continues after installation.</p>
+            <span class="trio-tag">Security & monitoring</span>
+          </div>
+        </article>
+        <article class="trio-card reveal d2">
+          <div class="trio-img" style="background-image:url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=700&q=85')"></div>
+          <div class="trio-body">
+            <h3>Clube da Quinta</h3>
+            <p>Property management and guest services. Day-to-day support so the house runs smoothly when you are here or away.</p>
+            <span class="trio-tag">Property management</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- LADDER -->
+  <section class="ladder" id="ladder">
+    <div class="container">
+      <div class="reveal">
+        <span class="label">Value ladder</span>
+        <h2 class="title">The more you bring together,<br>the more you receive</h2>
+        <p class="lead">This is a pure concept. Numbers below are illustrative only and would be confirmed with the commercial team. The principle is simple: more coordinated services → higher cashback and better lifestyle access.</p>
+      </div>
+
+      <div class="ladder-grid">
+        <!-- Tier 1 -->
+        <div class="tier reveal">
+          <div class="tier-num">01</div>
+          <h3>One service</h3>
+          <div class="tier-cashback">
+            3% cashback
+            <span>on every payment via QDL Wallet</span>
+          </div>
+          <ul>
+            <li>Dedicated service relationship</li>
+            <li>Standard resident restaurant discounts</li>
+            <li>Direct line to the service team</li>
+            <li>Monthly statement in the Wallet</li>
+          </ul>
+          <a href="#contact" class="btn btn-ghost" style="border-color:rgba(255,255,255,0.35);">Start with one</a>
+        </div>
+
+        <!-- Tier 2 -->
+        <div class="tier reveal d1">
+          <div class="tier-num">02</div>
+          <h3>Two services</h3>
+          <div class="tier-cashback">
+            6% cashback
+            <span>on every payment via QDL Wallet</span>
+          </div>
+          <ul>
+            <li>Everything in One service</li>
+            <li>Extra 5–10% on selected restaurants</li>
+            <li>Priority scheduling across both services</li>
+            <li>Single combined statement</li>
+            <li>Preferred rates on complementary work</li>
+          </ul>
+          <a href="#contact" class="btn btn-ghost" style="border-color:rgba(255,255,255,0.35);">Combine two</a>
+        </div>
+
+        <!-- Tier 3 -->
+        <div class="tier featured reveal d2">
+          <div class="tier-badge">Most complete</div>
+          <div class="tier-num">03</div>
+          <h3>All three services</h3>
+          <div class="tier-cashback">
+            10% cashback
+            <span>+ first month bonus</span>
+          </div>
+          <ul>
+            <li>Everything in Two services</li>
+            <li>10% cashback on all Wallet payments</li>
+            <li>First month cashback boost (illustrative)</li>
+            <li>Highest restaurant & spa access levels</li>
+            <li>Coordinated annual planning</li>
+            <li>One relationship for the whole property</li>
+          </ul>
+          <a href="#contact" class="btn btn-warm">Go for complete care</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIFESTYLE -->
+  <section class="lifestyle" id="lifestyle">
+    <div class="container">
+      <div class="lifestyle-grid">
+        <div class="reveal">
+          <span class="label">The real benefit</span>
+          <h2 class="title">A calmer way to own in Quinta do Lago</h2>
+          <p style="color: var(--muted); margin-bottom: 0.3rem;">
+            The biggest advantage is not the percentage. It is the removal of friction: fewer emails, fewer follow-ups, fewer unknowns about who is responsible for what.
+          </p>
+
+          <div class="lifestyle-points">
+            <div class="lp">
+              <div class="lp-icon">①</div>
+              <div>
+                <strong>No more chasing providers</strong>
+                <p>Garden, security and property needs handled by teams that already work inside the same ecosystem.</p>
+              </div>
+            </div>
+            <div class="lp">
+              <div class="lp-icon">②</div>
+              <div>
+                <strong>Continuity instead of one-offs</strong>
+                <p>Maintenance and monitoring that stay in place year after year, protecting the investment you already made.</p>
+              </div>
+            </div>
+            <div class="lp">
+              <div class="lp-icon">③</div>
+              <div>
+                <strong>Wallet-powered rewards</strong>
+                <p>Pay through the QDL Wallet and receive cashback that grows with the number of active services.</p>
+              </div>
+            </div>
+            <div class="lp">
+              <div class="lp-icon">④</div>
+              <div>
+                <strong>Lifestyle on top</strong>
+                <p>Extra access to restaurants, spa and partner benefits that scale with how complete your care package is.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="lifestyle-visual reveal d1"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WALLET -->
+  <section class="wallet">
+    <div class="container">
+      <div class="wallet-box reveal">
+        <span class="label">QDL Wallet</span>
+        <h3>Pay once. Earn back. Automatically.</h3>
+        <p>Every payment made through the QDL Wallet for Q Landscape, VigiQuinta or Clube da Quinta services generates cashback. The percentage depends on how many of the three services you hold. Cashback is credited back into the Wallet as credit for future use across the resort ecosystem.</p>
+        <div class="wallet-highlight">Concept only — final rates &amp; rules to be defined with the commercial team</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" id="contact">
+    <div class="container reveal">
+      <h2>Ready to simplify how your property is cared for?</h2>
+      <p>This is a pure concept page. No commercial terms are final. If the direction feels right, the next step is a conversation with the Quinta do Lago services team.</p>
+      <a href="index.html" class="btn btn-warm">Back to all prototypes</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© 2026 Quinta do Lago · QDL Care Concept</span>
+        <span>Proof of Concept · Not a live commercial offer</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="sticky" id="sticky">
+    <a href="#ladder" class="btn btn-warm">View value ladder</a>
+  </div>
+
+  <script>
+    const header = document.getElementById('header');
+    const sticky = document.getElementById('sticky');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 60);
+      sticky.classList.toggle('show', window.scrollY > 600);
+    }, { passive: true });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
