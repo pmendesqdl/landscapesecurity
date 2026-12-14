@@ -443,6 +443,7 @@
       .hero-actions .btn { width: 100%; }
     }
   </style>
+<style id="qdl-switcher-style">.qdl-switcher{position:fixed;z-index:9999;right:18px;bottom:18px;display:flex;gap:12px;align-items:center;background:rgba(18,28,18,.97);padding:12px 14px;border:1px solid rgba(196,165,116,.4);border-radius:9px;box-shadow:0 14px 32px rgba(0,0,0,.3);color:#fff;font-family:'Outfit',sans-serif}.qdl-switcher label{font-size:11px;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap}.qdl-switcher select{background:#f8f5f0;color:#1c2b1c;padding:9px 10px;border:0;border-radius:4px;font-size:13px;max-width:190px}@media(max-width:550px){.qdl-switcher{left:12px;right:12px;bottom:12px;justify-content:space-between}.qdl-switcher select{flex:1;max-width:230px}}</style>
 </head>
 <body>
 
@@ -848,5 +849,7 @@
       }, 2800);
     }
   </script>
+<div class="qdl-switcher" role="navigation" aria-label="Explore Quinta do Lago concepts"><label for="qdl-page-select">Explore QDL</label><select id="qdl-page-select" aria-label="Switch Quinta do Lago concept page"><option value="index.html">All services</option><option value="q-landscape-poc.html">Q Landscape</option><option value="vigiquinta-poc.html">VigiQuinta</option><option value="clube-da-quinta-poc.html">Clube da Quinta</option><option value="qdl-care-poc.html">QDL Care</option></select></div>
+<script id="qdl-switcher-script">(function(){var s=document.getElementById('qdl-page-select');if(!s)return;var current=window.location.pathname.split('/').pop()||'index.html';if(Array.from(s.options).some(function(o){return o.value===current}))s.value=current;s.addEventListener('change',function(){window.location.assign(this.value)});})();</script>
 </body>
 </html>
