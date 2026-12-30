@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="qdl-build" content="board-v5-sans-contrast-fix-2026-12-30">
+<title>QDL Board Presentation · V5 (Sans)</title>
+<meta name="description" content="Board concept presentation for cross-BU referrals, cashback packages and QDL Wallet pilot.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0f1713;
+  --green:#0c241c;
+  --green-2:#123529;
+  --green-3:#204535;
+  --blue:#cfe6fb;
+  --cream:#f7f3ea;
+  --sand:#ece4d8;
+  --gold:#d8ba7a;
+  --gold-soft:#ead7ab;
+  --line:#cfc6b7;
+  --muted:#5b655d;
+  --white:#ffffff;
+  --shadow:0 20px 60px rgba(8,24,18,.14);
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:'Space Grotesk',Arial,sans-serif;background:var(--green);color:var(--ink);overflow:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button,input{font:inherit}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#deck{position:fixed;inset:0;perspective:1400px;overflow:hidden}
+.slide{position:absolute;inset:0;padding:88px clamp(26px,5.4vw,92px) 94px;display:grid;align-content:center;opacity:0;visibility:hidden;transform:translate3d(0,60px,-110px) scale(.976);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .85s cubic-bezier(.16,1,.3,1),visibility 0s .85s;overflow:auto;scrollbar-width:thin;scrollbar-color:#8d9d92 transparent}
+.slide.active{opacity:1;visibility:visible;transform:translate3d(0,0,0) scale(1);transition-delay:0s;z-index:3}
+.slide.before{transform:translate3d(0,-52px,-110px) scale(.976);z-index:1}
+.slide.after{transform:translate3d(0,55px,-110px) scale(.976);z-index:1}
+.slide::before{content:'';position:absolute;inset:-12%;pointer-events:none;opacity:.9;transition:transform 1.15s cubic-bezier(.16,1,.3,1)}
+.slide.active::before{transform:translate3d(0,0,0) scale(1)}
+.light-blue{background:var(--blue)}
+.light-blue::before{background:radial-gradient(circle at 85% 15%,rgba(255,255,255,.42),transparent 30%),linear-gradient(115deg,rgba(255,255,255,.18),transparent 55%);transform:translate3d(0,60px,0) scale(1.06)}
+.cream{background:var(--cream)}
+.cream::before{background:radial-gradient(circle at 5% 20%,rgba(210,195,161,.18),transparent 30%),radial-gradient(circle at 95% 82%,rgba(189,209,200,.14),transparent 26%);transform:translate3d(0,55px,0) scale(1.05)}
+.dark{background:linear-gradient(120deg,var(--green),#0b2d20 60%, #193e2f);color:var(--white)}
+.dark::before{background:radial-gradient(circle at 80% 12%,rgba(216,186,122,.14),transparent 30%),radial-gradient(circle at 15% 88%,rgba(96,138,117,.14),transparent 30%);transform:translate3d(0,65px,0) scale(1.08)}
+.content{position:relative;z-index:1;max-width:1360px;width:100%;margin:0 auto}
+.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:500;display:flex;align-items:center;gap:14px;color:inherit;opacity:.72}
+.eyebrow:after{content:'';display:block;height:1px;width:min(15vw,170px);background:currentColor;opacity:.35}
+.kicker{font-family:'Space Grotesk',Arial,sans-serif!important;font-weight:500;font-style:normal!important;font-size:clamp(19px,2.4vw,32px);line-height:1.25;color:inherit;opacity:.95;margin-top:20px}
+.display{font:600 clamp(45px,6.1vw,94px)/1.07 'Space Grotesk',Arial,sans-serif;letter-spacing:-.055em;text-transform:uppercase;margin:14px 0 0}
+.display.compact{font-size:clamp(40px,5.1vw,77px)}
+.display .gold{color:var(--gold)}
+.lead{margin-top:22px;max-width:820px;font-size:clamp(18px,1.45vw,27px);line-height:1.48}
+.lead.narrow{max-width:700px}
+.small{font-size:13px;line-height:1.55;opacity:.78}
+.meta-row{display:flex;gap:15px;flex-wrap:wrap;margin-top:34px}
+.meta-pill{padding:10px 14px;border:1px solid currentColor;border-radius:999px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.82}
+.center-note{margin-top:52px;max-width:1100px;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.center-note p{font-size:18px;line-height:1.55;margin:0}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:42px}
+.card{background:rgba(255,255,255,.72);border:1px solid rgba(15,23,19,.12);padding:28px;box-shadow:var(--shadow);min-height:185px}
+.cream .card{background:rgba(255,255,255,.95)}
+.dark .card{background:#f3efe5;color:var(--ink);border-color:#d7cab2}
+.card .number{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#8f7647;font-weight:700}
+.card h3{font:600 clamp(24px,2vw,34px)/1.12 'Space Grotesk',Arial,sans-serif;margin:12px 0 14px}
+.card p{margin:0;font-size:15px;line-height:1.6;color:#526056}
+.dark .card p{color:#425148}
+.service-grid,.package-grid,.ask-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:38px}
+.service,.package,.ask-card{background:rgba(255,255,255,.95);border:1px solid rgba(16,30,23,.12);box-shadow:var(--shadow);overflow:hidden}
+.dark .service,.dark .package{background:#f6f1e7;color:var(--ink)}
+.service-photo{height:170px;background-size:cover;background-position:center}
+.service:nth-child(1) .service-photo{background-image:linear-gradient(rgba(22,39,28,.18),rgba(22,39,28,.18)),url('https://d14k3pdvyik68f.cloudfront.net/uploads/media/3636d936d199b9978e1150fdaa64b40a.png')}
+.service:nth-child(2) .service-photo{background-image:linear-gradient(rgba(22,39,28,.28),rgba(22,39,28,.15)),url('https://d14k3pdvyik68f.cloudfront.net/uploads/media/59a4242ddf1c2c00e6aa8e0dc2b111c5.jpg')}
+.service:nth-child(3) .service-photo{background-image:linear-gradient(rgba(22,39,28,.2),rgba(22,39,28,.1)),url('https://d14k3pdvyik68f.cloudfront.net/uploads/media/ef453df1981d6efb3bb2d4f9980ed7a3.jpg')}
+.box-inner{padding:24px 24px 26px}
+.label{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:#8f7647;font-weight:700}
+.box-inner h3{font:500 38px/1 'Space Grotesk',Arial,sans-serif;margin:12px 0 12px}
+.box-inner p{font-size:15px;line-height:1.55;color:#536158;min-height:72px}
+.box-inner ul{margin:14px 0 0;padding-left:18px;color:#4c5952;font-size:14px;line-height:1.6}
+.box-inner a{display:inline-block;margin-top:18px;font-size:13px;font-weight:700;color:#7f6637}
+.path{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:38px}
+.stage{background:rgba(255,255,255,.86);border:1px solid rgba(16,30,23,.12);padding:22px 20px 20px;box-shadow:var(--shadow);position:relative}
+.stage .step{width:42px;height:42px;border-radius:50%;background:var(--green-2);display:grid;place-items:center;color:var(--gold-soft);font-size:13px;margin-bottom:18px}
+.stage h3{font:500 33px/1 'Space Grotesk',Arial,sans-serif;margin:0 0 12px}
+.stage p{margin:0;color:#556259;font-size:14px;line-height:1.55}
+.package{padding:0;display:flex;flex-direction:column;min-height:430px}
+.package-top{padding:22px 24px 14px;border-bottom:1px solid rgba(0,0,0,.08)}
+.package-name{font:600 29px/1.1 'Space Grotesk',Arial,sans-serif;margin-top:8px}
+.package-sub{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:#8f7647;font-weight:700}
+.package-main{padding:18px 24px 24px;display:flex;flex-direction:column;flex:1}
+.package-main .rate{font:500 clamp(48px,5vw,72px)/.9 'Space Grotesk',Arial,sans-serif;color:var(--green)}
+.package-main .rate small{font-size:20px}
+.package-main p{font-size:14px;line-height:1.55;color:#506056;margin:12px 0 0}
+.package-main ul{margin:18px 0 0;padding-left:18px;color:#4d5b53;font-size:14px;line-height:1.6;flex:1}
+.package-main li{margin:9px 0}
+.package .note{font-size:11px;color:#80683b;letter-spacing:.06em;text-transform:uppercase;padding-top:18px}
+.segmented{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.seg-btn{background:rgba(255,255,255,.72);border:1px solid rgba(16,30,23,.14);padding:13px 18px;border-radius:999px;color:var(--ink);font-size:14px;transition:transform .2s ease, background .2s ease, color .2s ease, border-color .2s ease}
+.dark .seg-btn{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#f6f0e2}
+.seg-btn[aria-pressed="true"],.seg-btn[aria-selected="true"]{background:var(--gold);border-color:var(--gold);color:#172118;transform:translateY(-2px)}
+.seg-hint{margin-top:12px;font-size:12px;letter-spacing:.06em;opacity:.72}
+.pitch-wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin-top:18px}
+.pitch-main,.pitch-side,.flow-card,.sim-card{background:#ffffff;border:1px solid rgba(16,30,23,.12);box-shadow:var(--shadow)}
+.dark .pitch-main,.dark .pitch-side,.dark .flow-card,.dark .sim-card{background:#f5f0e6;color:var(--ink);border-color:#d8ccb5}
+.pitch-main{padding:28px 30px 30px}
+.pitch-bridge{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8f7647;font-weight:700}
+.pitch-main h3{font:500 clamp(34px,4vw,58px)/.95 'Space Grotesk',Arial,sans-serif;margin:10px 0 18px}
+.pitch-script{font-family:'Space Grotesk',Arial,sans-serif!important;font-size:clamp(18px,1.75vw,24px);font-weight:400;font-style:normal!important;line-height:1.55;letter-spacing:-.012em;color:#18271f;margin:10px 0 18px}
+.pitch-main .small{color:#5a645d}
+.pitch-side{padding:26px}
+.pitch-side .item{padding:0 0 18px;margin-bottom:18px;border-bottom:1px solid rgba(0,0,0,.08)}
+.pitch-side .item:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.pitch-side .head{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:#8f7647;font-weight:700;margin-bottom:12px}
+.pitch-side p{margin:0;font-size:14px;line-height:1.6;color:#4f5c54}
+.flow-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;margin-top:26px}
+.flow-card{padding:28px}
+.flow-card h3{font:500 42px/1 'Space Grotesk',Arial,sans-serif;margin:10px 0 16px}
+.flow-list{display:grid;gap:14px;margin-top:20px}
+.flow-step{display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:start;padding:14px 0;border-top:1px solid rgba(0,0,0,.08)}
+.flow-step:first-child{border-top:0;padding-top:0}
+.flow-step .n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:var(--gold-soft);font-size:13px}
+.flow-step strong{display:block;font-size:16px;margin-bottom:5px}
+.flow-step p{margin:0;color:#4f5c54;font-size:14px;line-height:1.55}
+.wallet-mini{padding:26px;border-radius:20px;background:linear-gradient(140deg,#10251d,#335140);color:white;border:1px solid rgba(216,186,122,.45)}
+.wallet-mini .logo{font:500 36px/1 'Space Grotesk',Arial,sans-serif;margin-bottom:28px}
+.wallet-mini .figure{font:500 56px/1 'Space Grotesk',Arial,sans-serif;color:var(--gold-soft);margin:18px 0 8px}
+.wallet-mini .caption{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#d1dccf}
+.logic-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+.logic-card{background:#ffffff;border:1px solid rgba(16,30,23,.12);padding:26px;box-shadow:var(--shadow)}
+.logic-card h3{font:500 36px/1 'Space Grotesk',Arial,sans-serif;margin:12px 0 14px}
+.logic-card p{margin:0;color:#4d5952;font-size:14px;line-height:1.58}
+.logic-card .head{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:#8f7647;font-weight:700}
+.logic-card.alert{background:#f0eadf}
+.sim-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;margin-top:28px;align-items:start}
+.sim-card{padding:26px 28px}
+.sim-card h3{font:500 42px/1 'Space Grotesk',Arial,sans-serif;margin:6px 0 20px}
+.range-group{margin-bottom:18px}
+.range-top{display:flex;justify-content:space-between;gap:12px;align-items:end;margin-bottom:9px}
+.range-label{font-size:14px;font-weight:500}
+.range-value{font:500 30px/1 'Space Grotesk',Arial,sans-serif;color:#213529}
+.range-help{font-size:12px;color:#6a746d;margin-top:6px}
+input[type="range"]{width:100%;accent-color:#b4945a}
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.result{padding:18px;background:#edf0e6;border:1px solid #d9dfd2}
+.result .r-label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#7d6640;font-weight:700}
+.result .r-value{font:600 30px/1.1 'Space Grotesk',Arial,sans-serif;margin-top:10px;color:#15231c}
+.result .r-small{font-size:12px;color:#59645d;margin-top:8px;line-height:1.45}
+.result.highlight{background:#163528;color:white;border-color:#2d5946}
+.result.highlight .r-label,.result.highlight .r-value,.result.highlight .r-small{color:inherit}
+.ask-grid{margin-top:34px}
+.ask-card{padding:28px;background:#f4f0e7;color:#18271f;border:1px solid #d6cbb9;box-shadow:0 12px 30px rgba(0,0,0,.12)}
+.ask-card h3{font:600 30px/1.16 'Space Grotesk',Arial,sans-serif;margin:12px 0 14px;color:#18271f!important;letter-spacing:-.035em}
+.ask-card p{color:#33473b!important;font-size:15px;line-height:1.6;margin:0}
+.ask-card .number{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#7a6035!important;font-weight:700}
+.final-line{margin-top:30px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.final-line .meta-pill{border-color:rgba(255,255,255,.35);color:#f3ebdb}
+.header{position:fixed;top:0;left:0;right:0;z-index:20;padding:18px clamp(20px,4vw,54px);display:flex;align-items:center;justify-content:space-between;gap:20px;pointer-events:none;color:var(--ink);transition:color .25s ease}
+.header.light{color:white}
+.header .left,.header .right{display:flex;align-items:center;gap:18px}
+.header .title{font:600 22px/1.1 'Space Grotesk',Arial,sans-serif;letter-spacing:.01em}
+.header .note{font-size:10px;letter-spacing:.16em;text-transform:uppercase;opacity:.72}
+.header button{pointer-events:auto;border:1px solid currentColor;background:transparent;color:inherit;width:40px;height:40px;border-radius:999px;display:grid;place-items:center}
+.controls{position:fixed;left:0;right:0;bottom:0;z-index:25;padding:20px clamp(20px,4vw,54px) 26px;display:flex;align-items:center;justify-content:space-between;gap:16px;pointer-events:none;color:var(--ink);transition:color .25s ease}
+.controls.light{color:white}.controls>*{pointer-events:auto}
+.nav-arrows{display:flex;align-items:center;gap:14px}
+.nav-arrows button{width:48px;height:48px;border-radius:999px;border:1px solid currentColor;background:rgba(255,255,255,.14);backdrop-filter:blur(12px);color:inherit}
+.counter{font-size:14px;letter-spacing:.1em;text-transform:uppercase;min-width:72px;text-align:center}
+.progress-wrap{display:flex;align-items:center;gap:14px;min-width:min(45vw,420px)}
+.track{position:relative;flex:1;height:2px;background:currentColor;opacity:.22}.fill{position:absolute;inset:0 auto 0 0;width:0;background:currentColor;opacity:.92}
+.helper{font-size:11px;letter-spacing:.08em;opacity:.72;white-space:nowrap}
+.quick{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.dot{width:12px;height:12px;border-radius:999px;border:1px solid currentColor;background:transparent;opacity:.45}
+.dot.active{background:currentColor;opacity:1}
+.overview{position:fixed;inset:0;z-index:50;background:rgba(6,20,15,.88);backdrop-filter:blur(16px);display:none;align-items:center;justify-content:center;padding:28px;color:white}
+.overview.open{display:flex}.overview-inner{max-width:1020px;width:100%}.overview h2{font:500 clamp(44px,6vw,84px)/.96 'Space Grotesk',Arial,sans-serif;margin:16px 0 24px}.overview-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.overview-grid button{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:white;padding:18px;text-align:left;min-height:102px}.overview-grid strong{display:block;font:500 26px/1 'Space Grotesk',Arial,sans-serif;margin-top:7px}.overview-close{margin-top:16px;border:1px solid rgba(255,255,255,.25);background:transparent;color:white;padding:12px 18px}
+@media(max-width:1020px){
+  .grid-3,.service-grid,.package-grid,.logic-grid,.ask-grid{grid-template-columns:1fr}
+  .path{grid-template-columns:1fr 1fr}
+  .pitch-wrap,.flow-grid,.sim-layout,.center-note{grid-template-columns:1fr}
+  .header .note,.helper{display:none}
+}
+@media(max-width:680px){
+  .slide{padding:82px 20px 88px;align-content:start}
+  .display{font-size:clamp(34px,10.5vw,62px)}
+  .display.compact{font-size:clamp(32px,9vw,54px)}
+  .lead{font-size:16px}
+  .path{grid-template-columns:1fr}
+  .controls{padding:14px 18px 18px;align-items:flex-end}
+  .progress-wrap{min-width:0;flex:1}
+  .quick{display:none}
+  .overview-grid{grid-template-columns:1fr}
+  .header .title{font-size:23px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}.slide,.slide::before{transform:none!important}}
+
+
+/* Board V4: Sans typography, progressive loyalty and legible interactive tiers. */
+h1,h2,h3{letter-spacing:-.04em}
+.kicker{font-style:normal;letter-spacing:-.025em}
+.package-grid.progressive{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
+.package-grid.progressive .package{min-height:290px;box-shadow:0 12px 30px rgba(8,24,18,.09)}
+.package-grid.progressive .package-top{padding:17px 18px 10px}
+.package-grid.progressive .package-main{padding:14px 18px 19px}
+.package-grid.progressive .package-name{font-size:clamp(22px,2vw,29px)}
+.package-grid.progressive .package-main .rate{font:600 clamp(34px,3.8vw,54px)/1.12 'Space Grotesk',Arial,sans-serif;letter-spacing:-.07em}
+.package-grid.progressive .package-main p{font-size:13px;margin:9px 0}
+.package-grid.progressive .package-main ul{font-size:12px;line-height:1.55;margin-top:6px;padding-left:17px}
+.package-grid.progressive .package-main li{margin:4px 0}
+.rate small{font-size:.5em}
+.progressive-controls{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:17px}
+.progressive-controls .segmented{margin:0}
+.progressive-controls .seg-btn{padding:10px 14px}
+.progressive-output{background:#163629;color:#f9f3e7;padding:15px 20px;display:flex;align-items:center;gap:25px;flex-wrap:wrap;min-height:64px;box-shadow:0 8px 20px rgba(8,24,18,.12)}
+.progressive-output .result-number{font:600 31px/1.1 'Space Grotesk',Arial,sans-serif;color:#f0d7a4;letter-spacing:-.06em}
+.progressive-output .explain{font-size:12px;color:#e3e9de;max-width:380px}
+.progressive-output .hint{font-size:11px;color:#d9e3da;margin-left:auto}
+.progressive-note{margin-top:9px;font-size:12px;color:#4f6257;line-height:1.5}
+.package[data-current="true"]{outline:3px solid #b39257;outline-offset:-3px}
+.sim-note{font-size:12px;color:#637368;line-height:1.6;margin-top:12px}
+#progressiveYears{accent-color:#c3a36a}
+@media(max-width:1000px){.package-grid.progressive{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.package-grid.progressive{grid-template-columns:1fr}.progressive-output .hint{margin-left:0}}
+
+
+/* Typography + contrast guard: preserve board readability regardless of cached styles. */
+.pitch-script,.pitch-main .pitch-script,.kicker{font-family:'Space Grotesk',Arial,sans-serif!important;font-style:normal!important}
+.dark .ask-card,.slide.dark .ask-card{background:#f4f0e7!important;color:#18271f!important}
+.dark .ask-card h3,.slide.dark .ask-card h3{color:#18271f!important}
+.dark .ask-card p,.slide.dark .ask-card p{color:#33473b!important}
+.dark .ask-card .number,.slide.dark .ask-card .number{color:#7a6035!important}
+</style>
+</head>
+<body>
+<div id="deck">
+  <section class="slide light-blue active" data-label="Cover" data-shortcuts="" aria-label="Cover slide">
+    <div class="content">
+      <div class="eyebrow">Quinta do Lago Resorts · Algarve · Direct Business Acceleration</div>
+      <h1 class="display">One Property.<br>One Ecosystem.</h1>
+      <div class="kicker">A better-connected way to grow direct business</div>
+      <p class="lead narrow">A board-level concept to connect services, create a reason to cross-buy, and test whether a cashback-led mechanism can grow profitable behaviour across the Quinta do Lago ecosystem.</p>
+      <div class="meta-row"><span class="meta-pill">Board concept</span><span class="meta-pill">05 January 2027</span><span class="meta-pill">Illustrative economics</span></div>
+      <div class="center-note">
+        <p>This is not a rollout proposal. It is a structured way to show how coordinated referrals, service packages and cashback could improve conversion, retention and share of wallet.</p>
+        <p>Every value, package and ladder shown in this deck is illustrative, designed to make the concept tangible enough for commercial and financial challenge.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide cream" data-label="The opportunity" aria-label="The opportunity slide">
+    <div class="content">
+      <div class="eyebrow">01 / The opportunity</div>
+      <h2 class="display compact">The property is one.<br>The opportunity is <span class="gold">fragmented.</span></h2>
+      <p class="lead">Today, the same homeowner can interact with multiple QDL services, yet the commercial experience is not designed as one relationship. That limits referrals, hides value and weakens measurement.</p>
+      <div class="grid-3">
+        <div class="card"><div class="number">01 / Customer</div><h3>Too many separate conversations</h3><p>The client may deal with different teams for security, gardens and property support, even though the need sits around one home.</p></div>
+        <div class="card"><div class="number">02 / Commercial</div><h3>Referrals are not systemised</h3><p>Cross-sell depends too much on individual behaviour, not on a repeatable commercial mechanism with a clear reason for the customer to act.</p></div>
+        <div class="card"><div class="number">03 / Finance</div><h3>Value is hard to prove</h3><p>Without a visible model, we cannot show which referrals create incremental contribution and which simply move money around.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide cream" data-label="The ecosystem" aria-label="The ecosystem slide">
+    <div class="content">
+      <div class="eyebrow">02 / The ecosystem</div>
+      <h2 class="display compact">Three specialist teams.<br>One stronger client relationship.</h2>
+      <p class="lead">The concept does not create a new business unit. It coordinates existing ones and gives the client a more coherent reason to stay inside the QDL ecosystem.</p>
+      <div class="service-grid">
+        <article class="service"><div class="service-photo" aria-hidden="true"></div><div class="box-inner"><div class="label">Outdoor living</div><h3>Q Landscape</h3><p>Landscape design, construction, garden care and pool support.</p><ul><li>Project quality</li><li>Maintenance relationship</li><li>Opportunity for upsell and retention</li></ul></div></article>
+        <article class="service"><div class="service-photo" aria-hidden="true"></div><div class="box-inner"><div class="label">Protection</div><h3>VigiQuinta</h3><p>Security systems, monitoring and technical assistance.</p><ul><li>Entry through installation</li><li>Recurring contracts</li><li>High-trust category</li></ul></div></article>
+        <article class="service"><div class="service-photo" aria-hidden="true"></div><div class="box-inner"><div class="label">Property & lifestyle</div><h3>Clube da Quinta</h3><p>Concierge, Property Management and Rentals.</p><ul><li>Relationship entry point</li><li>Warm introductions</li><li>Lifestyle adjacency</li></ul></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide cream" data-label="Progressive cashback" aria-label="Progressive loyalty packages slide">
+    <div class="content">
+      <div class="eyebrow">03 / A loyalty ladder built around retention and connection</div>
+      <h2 class="display compact">The longer you stay.<br>The more you <span class="gold">unlock.</span></h2>
+      <p class="lead">Progressive QDL Wallet rewards combine <strong>years with QDL</strong> and <strong>active services</strong>. Each step increases the potential cashback, with a firm rate ceiling and a separate annual credit cap.</p>
+      <div class="package-grid progressive">
+        <article class="package" data-tier="1">
+          <div class="package-top"><div class="package-sub">Illustrative · Year 1</div><div class="package-name">Welcome</div></div>
+          <div class="package-main"><div class="rate">1<small>%</small></div><p>Start the relationship.</p><ul><li>Qualifying QDL spend</li><li>Eligible wallet credit</li><li>Gateway to additional services</li></ul></div>
+        </article>
+        <article class="package" data-tier="2">
+          <div class="package-top"><div class="package-sub">Illustrative · Year 2</div><div class="package-name">Connected</div></div>
+          <div class="package-main"><div class="rate">2<small>%</small></div><p>Recognition for staying.</p><ul><li>Higher eligible cashback</li><li>More reasons to connect</li><li>Warm introductions across BUs</li></ul></div>
+        </article>
+        <article class="package" data-tier="3">
+          <div class="package-top"><div class="package-sub">Illustrative · Year 3</div><div class="package-name">Preferred</div></div>
+          <div class="package-main"><div class="rate">3<small>%</small></div><p>Reward a growing relationship.</p><ul><li>Higher rate on qualifying activity</li><li>Cross-service relevance</li><li>Continued loyalty recognition</li></ul></div>
+        </article>
+        <article class="package" data-tier="4">
+          <div class="package-top"><div class="package-sub">Illustrative · Year 4+</div><div class="package-name">Signature</div></div>
+          <div class="package-main"><div class="rate">4<small>%</small></div><p>A higher long-term tier.</p><ul><li>Higher illustrative base rate</li><li>Room for service-based bonus</li><li>Hard ceiling protects economics</li></ul></div>
+        </article>
+      </div>
+      <div class="progressive-controls">
+        <div><div class="label" style="margin-bottom:5px">Years with QDL</div><input id="progressiveYears" type="range" min="1" max="6" step="1" value="3" aria-label="Years with QDL" style="width:160px"><span id="yearsLabel" style="font-weight:600;margin-left:10px">3 years</span></div>
+        <div><div class="label" style="margin-bottom:5px">Active services</div><div class="segmented" role="group" aria-label="Number of active services"><button class="seg-btn" type="button" data-services="1" aria-pressed="false">1 service</button><button class="seg-btn" type="button" data-services="2" aria-pressed="false">2 services</button><button class="seg-btn" type="button" data-services="3" aria-pressed="true">3+ services</button></div></div>
+        <div class="progressive-output"><div><div class="label" style="color:#e5ca93">Illustrative rate</div><div class="result-number" id="progressiveRate">4%</div></div><div class="explain" id="progressiveExplanation">3% tenure + 1% connected-services bonus</div><div class="hint">Keyboard: 1–3 services · + / − years</div></div>
+      </div>
+      <p class="progressive-note">Illustrative only: tenure base 1–4%; service bonus +0.5 pp for 2 services or +1 pp for 3+; rate cap <strong>5%</strong>. Annual credit cap <strong>€X per client, to be approved</strong>. Rates apply prospectively to eligible incremental activity only, not retrospectively to historic payments. Eligible BUs may need different caps.</p>
+    </div>
+  </section>
+
+  <section class="slide dark" data-label="Cashback mechanics" aria-label="Cashback mechanics slide">
+    <div class="content">
+      <div class="eyebrow">04 / Cashback introduced clearly</div>
+      <h2 class="display compact">How the cashback could work.</h2>
+      <p class="lead">Cashback is not the product. It is the mechanism that makes the cross-sell visible, desirable and measurable.</p>
+      <div class="flow-grid">
+        <div class="flow-card">
+          <div class="label">Illustrative wallet journey</div>
+          <h3>Qualify → Reward → Redeem → Measure</h3>
+          <div class="flow-list">
+            <div class="flow-step"><div class="n">01</div><div><strong>Qualifying action</strong><p>A customer completes eligible new or incremental spending; their tenure and participating services determine an illustrative reward rate, subject to the service margin.</p></div></div>
+            <div class="flow-step"><div class="n">02</div><div><strong>Wallet cashback is issued</strong><p>The progressive rate is applied to qualifying activity, within an annual client credit cap. Credits are not recalculated for earlier purchases.</p></div></div>
+            <div class="flow-step"><div class="n">03</div><div><strong>Credit stays in the ecosystem</strong><p>The customer uses that credit on selected QDL services or experiences, creating another touchpoint.</p></div></div>
+            <div class="flow-step"><div class="n">04</div><div><strong>Real cost is tracked</strong><p>Redemption, fulfilment and incremental contribution are measured before scaling.</p></div></div>
+          </div>
+        </div>
+        <div class="flow-card">
+          <div class="wallet-mini">
+            <div class="logo">QDL Wallet</div>
+            <div class="caption">Example wallet balance · concept only</div>
+            <div class="figure">€X</div>
+            <div class="small">A hypothetical wallet balance; cap, percentages and eligible services require Finance approval.</div>
+          </div>
+          <div style="margin-top:24px">
+            <div class="label">Illustrative redemption ideas</div>
+            <ul style="padding-left:18px;color:#47544d;line-height:1.65;font-size:14px;margin:16px 0 0">
+              <li>Selected QDL resort services or experiences</li>
+              <li>Care-related upgrades or complementary services</li>
+              <li>Low-friction benefits that stay inside the ecosystem</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide cream" data-label="Sales pitches" aria-label="Sales pitches slide">
+    <div class="content">
+      <div class="eyebrow">05 / The commercial conversation</div>
+      <h2 class="display compact">Show the sales pitch.<br>Not just the concept.</h2>
+      <p class="lead">These are illustrative scripts to show how the proposition could come alive in conversation. Use keys <strong>1</strong>, <strong>2</strong> and <strong>3</strong> on this slide to switch the scenarios.</p>
+      <div class="segmented" role="group" aria-label="Sales pitch scenarios">
+        <button class="seg-btn" data-pitch="owner" aria-pressed="true">1 · Property owner</button>
+        <button class="seg-btn" data-pitch="security" aria-pressed="false">2 · Security customer</button>
+        <button class="seg-btn" data-pitch="rental" aria-pressed="false">3 · Rental enquiry</button>
+      </div>
+      <div class="seg-hint">Keyboard-friendly · no mouse needed</div>
+      <div class="pitch-wrap">
+        <div class="pitch-main">
+          <div class="pitch-bridge" id="pitch-bridge">Clube da Quinta → Q Landscape</div>
+          <h3 id="pitch-title">You already trust us with your home.</h3>
+          <div class="pitch-script" id="pitch-script">“As we already help look after your property, would it be useful for us to introduce the Q Landscape team? We can coordinate the introduction so you can explore the options without starting from scratch.”</div>
+          <div class="small">Illustrative script only. No approved customer benefit is being promised here.</div>
+        </div>
+        <aside class="pitch-side">
+          <div class="item"><div class="head">Why it works</div><p id="pitch-logic">An existing trusted relationship creates a warm introduction to a neighbouring need.</p></div>
+          <div class="item"><div class="head">Customer trigger</div><p id="pitch-trigger">A client who already sees QDL as helpful and relevant in the context of the property.</p></div>
+          <div class="item"><div class="head">Desired next step</div><p id="pitch-next">Permission for a warm introduction and a tracked enquiry.</p></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide cream" data-label="Financial logic" aria-label="Financial logic slide">
+    <div class="content">
+      <div class="eyebrow">06 / What the board should test</div>
+      <h2 class="display compact">The financial logic<br>behind the idea.</h2>
+      <p class="lead">The question is not whether cashback looks attractive. The question is whether it changes behaviour enough to create net incremental contribution for the group.</p>
+      <div class="logic-grid">
+        <div class="logic-card"><div class="head">Commercial upside</div><h3>More cross-sell</h3><p>A visible package and reward structure can give teams a clearer story and customers a clearer reason to add a second or third service.</p></div>
+        <div class="logic-card alert"><div class="head">Financial challenge</div><h3>Not all uplift is incremental</h3><p>Finance must challenge what would have happened anyway, what is genuinely new, and what is simply margin given away to an existing purchase.</p></div>
+        <div class="logic-card"><div class="head">Pilot rule</div><h3>Measure contribution, not only revenue</h3><p>The pilot should track qualifying referrals, converted contracts, reward cost, redemption and retained contribution against a defined baseline.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide cream" data-label="Simulator" aria-label="Illustrative simulator slide">
+    <div class="content">
+      <div class="eyebrow">07 / Illustrative simulator</div>
+      <h2 class="display compact">Even a vague model<br>should show the potential.</h2>
+      <p class="lead">The inputs are hypothetical reference values, not forecasts. Use keys <strong>1–6</strong> to select a variable, then <strong>+</strong>/<strong>−</strong> to adjust it without a mouse. The capped reward rate is calculated automatically from years and services.</p>
+      <div class="sim-layout">
+        <div class="sim-card">
+          <h3>Illustrative pilot inputs</h3>
+          <div class="range-group"><div class="range-top"><div class="range-label">New qualifying cross-sell contracts</div><div class="range-value" id="contractsVal">18</div></div><input id="contracts" type="range" min="5" max="50" value="18" step="1"><div class="range-help">How many additional contracts the pilot might convert.</div></div>
+          <div class="range-group"><div class="range-top"><div class="range-label">Average annual contract value</div><div class="range-value" id="valueVal">€2,400</div></div><input id="avgValue" type="range" min="1000" max="6000" value="2400" step="100"><div class="range-help">Illustrative average value across participating services.</div></div>
+          <div class="range-group"><div class="range-top"><div class="range-label">Contribution margin</div><div class="range-value" id="marginVal">28%</div></div><input id="margin" type="range" min="10" max="45" value="28" step="1"><div class="range-help">Illustrative margin before reward and operating costs.</div></div>
+          <div class="range-group"><div class="range-top"><div class="range-label">Years with QDL (illustrative)</div><div class="range-value" id="tenureVal">3 years</div></div><input id="tenure" type="range" min="1" max="6" value="3" step="1" aria-label="Illustrative tenure"><div class="range-help">1% base in year one, rising by year to a 4% base-rate ceiling.</div></div>
+          <div class="range-group"><div class="range-top"><div class="range-label">Active services in ecosystem</div><div class="range-value" id="serviceCountVal">3 services</div></div><input id="serviceCount" type="range" min="1" max="3" value="3" step="1" aria-label="Number of active services"><div class="range-help">One service: no bonus · two: +0.5 pp · three or more: +1 pp.</div></div>
+          <div class="range-group"><div class="range-top"><div class="range-label">Progressive cashback rate (capped)</div><div class="range-value" id="cashbackVal">4%</div></div><div class="range-help">Automatically calculated. Max rate 5%; annual credit limit €X per client to be approved.</div>
+          <div class="range-group"><div class="range-top"><div class="range-label">Estimated redemption rate</div><div class="range-value" id="redeemVal">60%</div></div><input id="redemption" type="range" min="20" max="100" value="60" step="5"><div class="range-help">Illustrative share of cashback likely to be redeemed.</div></div>
+          <div class="range-group"><div class="range-top"><div class="range-label">Pilot operating cost</div><div class="range-value" id="opsVal">€4,500</div></div><input id="ops" type="range" min="0" max="12000" value="4500" step="500"><div class="range-help">Illustrative setup, coordination and management cost.</div></div>
+        </div>
+        <div class="sim-card">
+          <h3>Illustrative outputs</h3>
+          <div class="result-grid">
+            <div class="result"><div class="r-label">Incremental revenue</div><div class="r-value" id="revOut">€43,200</div><div class="r-small">New revenue associated with the qualifying cross-sell contracts.</div></div>
+            <div class="result"><div class="r-label">Contribution before rewards</div><div class="r-value" id="contribOut">€12,096</div><div class="r-small">Illustrative contribution generated before cashback redemption and pilot operating costs.</div></div>
+            <div class="result"><div class="r-label">Issued cashback</div><div class="r-value" id="issuedOut">€2,160</div><div class="r-small">Illustrative wallet credit created by the qualifying cross-sell activity.</div></div>
+            <div class="result"><div class="r-label">Conservative face-value redemption cost</div><div class="r-value" id="redeemedOut">€1,296</div><div class="r-small">Uses the full face value of redeemed credits as a conservative proxy; actual consolidated economic cost depends on use and displaced spend.</div></div>
+            <div class="result highlight"><div class="r-label">Net illustrative contribution</div><div class="r-value" id="netOut">€6,300</div><div class="r-small">Illustrative contribution less redeemed face-value credit and operating costs, before tax/accounting and cannibalisation adjustments.</div></div>
+            <div class="result"><div class="r-label">Illustrative break-even contracts</div><div class="r-value" id="breakevenOut">8</div><div class="r-small">Approximate number of similar contracts needed to cover illustrative redemption and pilot costs.</div></div>
+          </div>
+          <p class="small" style="margin-top:16px">Directional scenario only. Assumes 12 months and 100% incremental contracts; annual cap is not parameterised. Reward may be cheaper than face value when redeemed on incremental low-cost experiences, or fully costly when displacing existing purchases. Final rules require Finance approval.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide dark" data-label="The ask" aria-label="The ask slide">
+    <div class="content">
+      <div class="eyebrow">08 / The board decision</div>
+      <h2 class="display compact">Approve the learning.<br><span class="gold">Not the rollout.</span></h2>
+      <p class="lead">A controlled pilot can tell us whether better referrals, visible packages and a carefully designed cashback mechanism create profitable behaviour worth scaling.</p>
+      <div class="ask-grid">
+        <div class="ask-card"><div class="number">01 / Scope</div><h3>One focused pilot</h3><p>A limited customer audience, agreed participating services and a controlled package/cashback structure.</p></div>
+        <div class="ask-card"><div class="number">02 / Guardrails</div><h3>Finance-led rules</h3><p>Define margin floor, reward cap, eligibility and operating ownership before any external promise is made.</p></div>
+        <div class="ask-card"><div class="number">03 / Evidence</div><h3>Measure the uplift</h3><p>Track referrals, converted contracts, real cost, wallet usage and retained contribution against a baseline.</p></div>
+      </div>
+      <div class="final-line"><span class="meta-pill">One pilot</span><span class="meta-pill">Clear ownership</span><span class="meta-pill">Measured economics</span><span class="small">Internal board concept · all packages, values and cashback structures shown are illustrative.</span></div>
+    </div>
+  </section>
+</div>
+
+<header class="header" id="header">
+  <div class="left"><div class="title">Quinta do Lago Resorts</div><div class="note">DBA board concept</div></div>
+  <div class="right"><div class="note">Arrows / Space · O overview · F fullscreen</div><button id="overviewBtn" type="button" aria-label="Open slide overview">▦</button><button id="fullBtn" type="button" aria-label="Toggle fullscreen">⛶</button></div>
+</header>
+
+<nav class="controls" id="controls" aria-label="Presentation navigation">
+  <div class="nav-arrows"><button id="prev" type="button" aria-label="Previous slide">←</button><div class="counter"><span id="current">01</span> / <span id="total">09</span></div><button id="next" type="button" aria-label="Next slide">→</button></div>
+  <div class="progress-wrap"><div class="track"><div class="fill" id="fill"></div></div><div class="helper">1–3 switch scenarios · +/- adjust selected input</div></div>
+  <div class="quick" id="quick"></div>
+</nav>
+
+<div class="overview" id="overview" role="dialog" aria-modal="true" aria-label="Slide overview">
+  <div class="overview-inner">
+    <div class="eyebrow" style="color:white;opacity:.9">Quick navigation</div>
+    <h2>All nine chapters.</h2>
+    <div class="overview-grid" id="overviewGrid"></div>
+    <button class="overview-close" id="overviewClose" type="button">Close overview</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  const slides=[...document.querySelectorAll('.slide')];
+  const currentEl=document.getElementById('current');
+  const totalEl=document.getElementById('total');
+  const fill=document.getElementById('fill');
+  const header=document.getElementById('header');
+  const controls=document.getElementById('controls');
+  const quick=document.getElementById('quick');
+  const overview=document.getElementById('overview');
+  const overviewGrid=document.getElementById('overviewGrid');
+  let current=0;
+  totalEl.textContent=String(slides.length).padStart(2,'0');
+
+  slides.forEach((slide,i)=>{
+    const dot=document.createElement('button');
+    dot.className='dot';
+    dot.type='button';
+    dot.title=slide.dataset.label;
+    dot.setAttribute('aria-label',`Go to slide ${i+1}: ${slide.dataset.label}`);
+    dot.addEventListener('click',()=>go(i));
+    quick.appendChild(dot);
+
+    const o=document.createElement('button');
+    o.type='button';
+    o.innerHTML=`<span>${String(i+1).padStart(2,'0')}</span><strong>${slide.dataset.label}</strong>`;
+    o.addEventListener('click',()=>{overview.classList.remove('open');go(i)});
+    overviewGrid.appendChild(o);
+  });
+
+  function go(idx){
+    if(idx<0||idx>=slides.length) return;
+    current=idx;
+    slides.forEach((slide,i)=>{
+      slide.classList.toggle('active',i===idx);
+      slide.classList.toggle('before',i<idx);
+      slide.classList.toggle('after',i>idx);
+      slide.setAttribute('aria-hidden',i===idx?'false':'true');
+      if(i===idx) slide.scrollTop=0;
+    });
+    currentEl.textContent=String(idx+1).padStart(2,'0');
+    fill.style.width=((idx+1)/slides.length*100)+'%';
+    [...quick.children].forEach((d,i)=>d.classList.toggle('active',i===idx));
+    document.getElementById('prev').disabled=idx===0;
+    document.getElementById('next').disabled=idx===slides.length-1;
+    const dark=slides[idx].classList.contains('dark');
+    header.classList.toggle('light',dark);
+    controls.classList.toggle('light',dark);
+    try{history.replaceState(null,'','#slide-'+(idx+1));}catch(e){}
+  }
+
+  document.getElementById('prev').addEventListener('click',()=>go(current-1));
+  document.getElementById('next').addEventListener('click',()=>go(current+1));
+  document.getElementById('overviewBtn').addEventListener('click',()=>overview.classList.add('open'));
+  document.getElementById('overviewClose').addEventListener('click',()=>overview.classList.remove('open'));
+  overview.addEventListener('click',e=>{if(e.target===overview) overview.classList.remove('open')});
+  document.getElementById('fullBtn').addEventListener('click',()=>{if(document.fullscreenElement){document.exitFullscreen&&document.exitFullscreen()}else{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}});
+
+  const pitchData={
+    owner:{bridge:'Clube da Quinta → Q Landscape',title:'You already trust us with your home.',script:'“As we already help look after your property, would it be useful for us to introduce the Q Landscape team? We can coordinate the introduction so you can explore the options without starting from scratch.”',logic:'An existing trusted relationship creates a warmer, more credible introduction to a complementary need.',trigger:'A homeowner who already engages QDL around the property and is likely to value convenience and trust.',next:'Permission for a warm introduction and a tracked enquiry.'},
+    security:{bridge:'VigiQuinta → Property Management',title:'Protection does not end at the alarm.',script:'“Your security system is one part of looking after the property. Would it be useful for us to connect you with Clube da Quinta to explore a broader property-care solution?”',logic:'Security and property care are naturally adjacent, particularly for owners who spend time away from the property.',trigger:'A client already investing in protection and potentially open to a wider home-care relationship.',next:'A relevant introduction to CDQ and a clearly owned follow-up.'},
+    rental:{bridge:'Clube da Quinta → Direct Rental Enquiry',title:'Give them a reason to stay in the conversation.',script:'“Thank you for your enquiry. We are checking the property’s availability with the owner. In the meantime, our team can help you understand the value of booking directly with Clube da Quinta and the wider Quinta do Lago experience.”',logic:'A thoughtful first reply can keep the guest engaged while availability is being confirmed, rather than losing momentum.',trigger:'A guest who has enquired and is waiting for an answer, therefore highly sensitive to quality of communication.',next:'Maintain interest, build trust and move towards a measurable direct booking outcome.'}
+  };
+  const pitchEls={
+    bridge:document.getElementById('pitch-bridge'),title:document.getElementById('pitch-title'),script:document.getElementById('pitch-script'),logic:document.getElementById('pitch-logic'),trigger:document.getElementById('pitch-trigger'),next:document.getElementById('pitch-next')
+  };
+  function setPitch(key){
+    const data=pitchData[key];
+    document.querySelectorAll('[data-pitch]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.pitch===key)));
+    Object.keys(pitchEls).forEach(k=>pitchEls[k].textContent=data[k]);
+  }
+  document.querySelectorAll('[data-pitch]').forEach(btn=>btn.addEventListener('click',()=>setPitch(btn.dataset.pitch)));
+
+  function loyaltyRate(years,services){return Math.min(5,Math.min(4,Math.max(1,years))+(services>=3?1:services===2?.5:0));}
+  const tenureSlider=document.getElementById('progressiveYears');
+  const serviceButtons=[...document.querySelectorAll('[data-services]')];
+  let selectedServices=3;
+  function refreshLoyalty(){
+    const years=+tenureSlider.value,rate=loyaltyRate(years,selectedServices);
+    document.getElementById('yearsLabel').textContent=years+(years===1?' year':' years');
+    document.getElementById('progressiveRate').textContent=rate.toLocaleString('en-GB',{maximumFractionDigits:1})+'%';
+    document.getElementById('progressiveExplanation').textContent=Math.min(4,years)+'% tenure base + '+(selectedServices>=3?'1%':selectedServices===2?'0.5%':'0%')+' service bonus'+(rate===5?' · 5% rate cap':'');
+    serviceButtons.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.services===selectedServices)));
+    [...document.querySelectorAll('[data-tier]')].forEach(t=>t.setAttribute('data-current',String(+t.dataset.tier===Math.min(4,years))));
+  }
+  tenureSlider.addEventListener('input',refreshLoyalty);
+  serviceButtons.forEach(b=>b.addEventListener('click',()=>{selectedServices=+b.dataset.services;refreshLoyalty()}));
+  refreshLoyalty();
+  const fmtCurrency=v=>new Intl.NumberFormat('en-GB',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(v);
+  const inputs={
+    tenure:document.getElementById('tenure'),
+    serviceCount:document.getElementById('serviceCount'),
+    contracts:document.getElementById('contracts'),
+    avgValue:document.getElementById('avgValue'),
+    margin:document.getElementById('margin'),
+    redemption:document.getElementById('redemption'),
+    ops:document.getElementById('ops')
+  };
+  const outputs={
+    tenureVal:document.getElementById('tenureVal'), serviceCountVal:document.getElementById('serviceCountVal'), contractsVal:document.getElementById('contractsVal'), valueVal:document.getElementById('valueVal'), marginVal:document.getElementById('marginVal'), cashbackVal:document.getElementById('cashbackVal'), redeemVal:document.getElementById('redeemVal'), opsVal:document.getElementById('opsVal'),
+    revOut:document.getElementById('revOut'), contribOut:document.getElementById('contribOut'), issuedOut:document.getElementById('issuedOut'), redeemedOut:document.getElementById('redeemedOut'), netOut:document.getElementById('netOut'), breakevenOut:document.getElementById('breakevenOut')
+  };
+  function recalc(){
+    const contracts=+inputs.contracts.value;
+    const avgValue=+inputs.avgValue.value;
+    const margin=+inputs.margin.value/100;
+    const cashback=loyaltyRate(+inputs.tenure.value,+inputs.serviceCount.value)/100;
+    const redemption=+inputs.redemption.value/100;
+    const ops=+inputs.ops.value;
+    const revenue=contracts*avgValue;
+    const contribution=revenue*margin;
+    const issued=revenue*cashback;
+    const redeemed=issued*redemption;
+    const net=contribution-redeemed-ops;
+    const contributionPerContract=(avgValue*margin)-(avgValue*cashback*redemption);
+    const breakeven=contributionPerContract>0?Math.max(0,Math.ceil(ops/contributionPerContract)):'Not viable';
+
+    outputs.contractsVal.textContent=contracts;
+    outputs.valueVal.textContent=fmtCurrency(avgValue);
+    outputs.marginVal.textContent=Math.round(margin*100)+'%';
+    outputs.tenureVal.textContent=inputs.tenure.value+' years';
+    outputs.serviceCountVal.textContent=inputs.serviceCount.value+' services';
+    outputs.cashbackVal.textContent=(cashback*100).toLocaleString('en-GB',{maximumFractionDigits:1})+'%';
+    outputs.redeemVal.textContent=Math.round(redemption*100)+'%';
+    outputs.opsVal.textContent=fmtCurrency(ops);
+    outputs.revOut.textContent=fmtCurrency(revenue);
+    outputs.contribOut.textContent=fmtCurrency(contribution);
+    outputs.issuedOut.textContent=fmtCurrency(issued);
+    outputs.redeemedOut.textContent=fmtCurrency(redeemed);
+    outputs.netOut.textContent=fmtCurrency(net);
+    outputs.breakevenOut.textContent=breakeven;
+  }
+  Object.values(inputs).forEach(input=>input.addEventListener('input',recalc));
+  recalc();
+
+  let selectedSimInput='contracts';
+  function adjustInput(id,delta){
+    const input=inputs[id];
+    if(!input) return;
+    const step=+input.step||1;
+    const min=+input.min; const max=+input.max;
+    const next=Math.min(max,Math.max(min,+input.value + delta*step));
+    input.value=next; recalc();
+  }
+
+  document.addEventListener('keydown',e=>{
+    const tag=document.activeElement && document.activeElement.tagName;
+    const isForm=tag==='INPUT' || tag==='TEXTAREA' || tag==='SELECT';
+    if(isForm && e.key!=='Escape') return;
+    if(e.key==='Escape'){overview.classList.remove('open');return;}
+    if(e.key.toLowerCase()==='o'){overview.classList.toggle('open');return;}
+    if(e.key.toLowerCase()==='f'){document.getElementById('fullBtn').click();return;}
+    if(overview.classList.contains('open')) return;
+    if(current===3 && ['1','2','3'].includes(e.key)){ e.preventDefault(); selectedServices=+e.key;refreshLoyalty();return; }
+    if(current===3 && ['+','=','-','_'].includes(e.key)){e.preventDefault();tenureSlider.value=Math.max(1,Math.min(6,+tenureSlider.value+(e.key==='-'||e.key==='_'?-1:1)));refreshLoyalty();return;}
+    if(current===5 && ['1','2','3'].includes(e.key)){
+      e.preventDefault();
+      const map={1:'owner',2:'security',3:'rental'};
+      setPitch(map[e.key]);
+      return;
+    }
+    if(current===7 && ['1','2','3','4','5','6','7'].includes(e.key)){e.preventDefault();selectedSimInput=({1:'contracts',2:'avgValue',3:'margin',4:'tenure',5:'serviceCount',6:'redemption',7:'ops'})[e.key];return;}
+    if(current===7 && ['+','=','-','_'].includes(e.key)){e.preventDefault();adjustInput(selectedSimInput,e.key==='-'||e.key==='_'?-1:1);return;}
+    if(e.key==='ArrowRight' || e.key==='PageDown' || e.key===' '){e.preventDefault();go(current+1);return;}
+    if(e.key==='ArrowLeft' || e.key==='PageUp' || e.key==='Backspace'){e.preventDefault();go(current-1);return;}
+    if(e.key==='Home'){e.preventDefault();go(0);return;}
+    if(e.key==='End'){e.preventDefault();go(slides.length-1);return;}
+  });
+
+  let sx=0,sy=0;
+  document.addEventListener('touchstart',e=>{if(e.touches.length===1){sx=e.touches[0].clientX;sy=e.touches[0].clientY}},{passive:true});
+  document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;const dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.3) go(current+(dx<0?1:-1));},{passive:true});
+
+  const hash=location.hash.match(/slide-(\d+)/); go(hash?Math.max(0,Math.min(slides.length-1,Number(hash[1])-1)):0);
+})();
+</script>
+</body>
+</html>
