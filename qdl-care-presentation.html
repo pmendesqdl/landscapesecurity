@@ -19,13 +19,55 @@
 .loyalty h2{font-size:clamp(43px,4.7vw,74px)}.loyalty .tiers{margin-top:26px}.loyalty .tier{min-height:145px}.loyalty-bottom{margin-top:20px}
 .action-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:37px 0 0}.action-step{border-top:2px solid #c8a772;padding:17px 17px 0;display:flex;flex-direction:column;gap:13px}.action-step span{color:#d8bb86;font-size:12px;font-weight:700}.action-step strong{font-size:clamp(18px,1.9vw,28px);line-height:1.12}.action-step small{font-size:13px;line-height:1.44;color:#cadccf}.closing-foot{margin-top:33px;color:#e3c88e;font-size:clamp(16px,1.4vw,23px)}
 @media(min-width:1000px) and (max-height:740px){.action-steps{margin-top:25px}.action-step{gap:9px}.closing-foot{margin-top:20px}.loyalty .tiers{margin-top:18px}.loyalty .tier{min-height:130px}}@media(max-width:850px){.action-steps{grid-template-columns:repeat(2,1fr)}}@media(max-width:510px){.action-steps{grid-template-columns:1fr}.cross-message>span{font-size:13px;padding:12px 5px}}
+/* V9: What owners earn and why, explained separately at presentation scale */
+.benefit-mechanics h2,.benefit-why h2{font-size:clamp(39px,4.9vw,76px)}
+.benefit-levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:38px}
+.benefit-level{background:#fff;border:1px solid #d6dacd;min-height:218px;padding:27px 24px;display:flex;flex-direction:column;justify-content:space-between}
+.benefit-level.featured{background:#173b29;color:#fff;border-color:#173b29}
+.benefit-count{font-size:clamp(21px,2.1vw,30px);font-weight:600;letter-spacing:-.04em}
+.benefit-count small{font-size:15px;letter-spacing:.08em}
+.benefit-level>strong{font-size:clamp(50px,5vw,81px);letter-spacing:-.07em;line-height:1.04}
+.benefit-level>span:last-child{font-size:clamp(13px,1vw,17px)}
+.benefit-bonus{background:#e8dfce;margin-top:18px;padding:17px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px;font-size:clamp(16px,1.5vw,23px)}
+.benefit-bonus strong{color:#204d36;font-size:1.2em}
+.benefit-cap{padding:9px 16px;background:#d2b579;white-space:nowrap;font-size:14px;font-weight:700}
+.benefit-foot{font-size:12px;line-height:1.45;color:#607267;margin-top:15px;max-width:1180px}
+.why-columns{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin-top:46px}
+.why-columns>div{border-top:2px solid #c7a86f;padding:23px 10px 0 0}
+.why-label{font-size:12px;letter-spacing:.16em;font-weight:700;color:#e0c58c}
+.why-columns strong{font-size:clamp(27px,2.9vw,46px);line-height:1.13;letter-spacing:-.05em;display:block;margin-top:14px}
+.why-columns p{color:#bfcfc1;max-width:500px;font-size:clamp(16px,1.35vw,22px);line-height:1.5;margin-top:14px}
+.why-closer{font-size:clamp(17px,1.6vw,27px);color:#e2c98e;margin-top:38px}
+@media(min-width:1000px) and (max-height:740px){.benefit-levels{margin-top:24px}.benefit-level{min-height:158px;padding:19px}.benefit-level>strong{font-size:53px}.benefit-bonus{margin-top:12px;padding:12px 19px}.benefit-foot{margin-top:10px}.why-columns{margin-top:25px}.why-closer{margin-top:20px}}
+@media(max-width:850px){.benefit-levels{gap:7px}.benefit-level{min-height:155px;padding:14px}.benefit-count{font-size:22px}.benefit-count small{font-size:12px}.benefit-level>strong{font-size:41px}.why-columns{grid-template-columns:1fr;gap:25px}}
+@media(max-width:510px){.benefit-levels{grid-template-columns:1fr}.benefit-level{min-height:120px}.benefit-bonus{flex-wrap:wrap}}
+
 </style>
 </head>
 <body>
 <main id="deck" aria-label="DBA Board Presentation">
 <section class="slide dark hero active" data-label="The idea"><div class="hero-img" aria-hidden="true"></div><div class="section"><div class="eyebrow">DIRECT BUSINESS ACCELERATION · 05 JANUARY 2027</div><h1>One property.<br><span class="gold">More value.</span></h1><p class="intro">Give owners a compelling reason to choose more of Quinta do Lago.</p><div class="hero-bottom"><span class="marker"></span>PREFERENCE · REWARD · RETENTION</div></div></section>
 <section class="slide blue" data-label="The problem"><div class="section"><div class="dual"><div><div class="eyebrow">01 / THE PROBLEM</div><h2>One QDL service.<br>Three QDL services.<br><span style="color:#416a54">Same reward.</span></h2><p class="intro">Today, there is no clear advantage to choosing more than one QDL business unit.</p><div class="cross-message"><span>1 SERVICE</span><strong>=</strong><span>3 SERVICES</span><small>No visible group-wide loyalty benefit</small></div></div><img class="visual" src="https://d14k3pdvyik68f.cloudfront.net/uploads/media/3636d936d199b9978e1150fdaa64b40a.png" alt="Quinta do Lago landscape"></div></div></section>
-<section class="slide cream loyalty" data-label="Progressive cashback"><div class="section"><div class="eyebrow">02 / THE OPPORTUNITY</div><h2>Make preference<br>worth something.</h2><p class="intro" style="text-align:center;max-width:860px;margin:12px auto 0">Reward the owners who stay longer and choose more QDL businesses.</p><div class="tiers"><div class="tier"><div class="year">Year 1</div><strong>1%</strong><span class="name">Welcome</span></div><div class="tier"><div class="year">Year 2</div><strong>2%</strong><span class="name">Connected</span></div><div class="tier"><div class="year">Year 3</div><strong>3%</strong><span class="name">Preferred</span></div><div class="tier"><div class="year">Year 4+</div><strong>4%</strong><span class="name">Signature</span></div></div><div class="loyalty-bottom"><p><b>1 BU</b> Base · <b>2 BUs</b> Boost · <b>3 BUs</b> Greater rewards<br><span style="font-size:14px">On-time payment through the app unlocks an extra benefit.</span></p><div class="cap">5% MAX</div></div><p class="tiny muted" style="text-align:center;margin-top:12px">Proposed rates. Annual cap and service eligibility to be agreed with Finance.</p></div></section>
+<section class="slide cream benefit-mechanics" data-label="What owners earn"><div class="section">
+  <div class="eyebrow">02 / WHAT CHANGES FOR THE OWNER</div>
+  <h2>More QDL businesses.<br><span style="color:#477059">A better reward.</span></h2>
+  <div class="benefit-levels">
+    <div class="benefit-level"><span class="benefit-count">1 <small>BU</small></span><strong>2%</strong><span>Stay with QDL</span></div>
+    <div class="benefit-level"><span class="benefit-count">2 <small>BUs</small></span><strong>2.5%</strong><span>Choose another QDL business</span></div>
+    <div class="benefit-level featured"><span class="benefit-count">3 <small>BUs</small></span><strong>3%</strong><span>Give QDL your preference</span></div>
+  </div>
+  <div class="benefit-bonus"><span><strong>+0.5%</strong> Pay on time through the Wallet</span><span class="benefit-cap">MAX 5%</span></div>
+  <p class="benefit-foot">Example: Year 2 base of 2%. Longer tenure raises the base over time (Years 1–4: 1% → 4%). A second or third BU raises the rate; on-time payment adds another benefit. Proposed rates, subject to annual credit cap and Finance approval.</p>
+</div></section>
+<section class="slide dark benefit-why" data-label="Why it matters"><div class="section">
+  <div class="eyebrow">03 / WHY IT MATTERS</div>
+  <h2>Give them a reason<br>to choose <span class="gold">us again.</span></h2>
+  <div class="why-columns">
+    <div><span class="why-label">FOR THE OWNER</span><strong>More QDL services.<br>More value back.</strong><p>Cashback builds in the QDL Wallet, rewarding loyalty and on-time payment.</p></div>
+    <div><span class="why-label">FOR QUINTA DO LAGO</span><strong>More preference.<br>More business retained.</strong><p>One satisfied owner has a reason to choose the next QDL business unit instead of another supplier.</p></div>
+  </div>
+  <p class="why-closer">Reward loyalty across the group. Not just within one business.</p>
+</div></section>
 <section class="slide case lscape" data-label="Landscape to CDQ"><div class="section"><div class="case-text"><div class="eyebrow">03 / Q LANDSCAPE → CDQ</div><h2>From the garden<br>to the whole home.</h2><p class="pitch">“You already trust Q Landscape with your garden. What if Clube da Quinta also looked after your property?”</p><div class="case-maths"><div><div class="math-label">10 Q Landscape clients join CDQ Property Management</div><div class="math-line">10 × €3,600 per year</div></div><div class="big">+€36k</div></div><p class="note">Additional annual QDL revenue · reference scenario</p></div><div class="image" role="img" aria-label="Quinta do Lago services"></div></div></section>
 <section class="slide case security dark-case" data-label="VigiQuinta to Landscape"><div class="section"><div class="case-text"><div class="eyebrow">04 / VIGIQUINTA → LANDSCAPE</div><h2>From protection<br>to outdoor care.</h2><p class="pitch">“VigiQuinta already protects your home. Would you like Q Landscape to help care for your garden too?”</p><div class="case-maths"><div><div class="math-label">10 VigiQuinta clients join Q Landscape</div><div class="math-line">10 × €3,000 per year</div></div><div class="big">+€30k</div></div><p class="note">Additional annual QDL revenue · reference scenario</p></div><div class="image" role="img" aria-label="Quinta do Lago services"></div></div></section>
 <section class="slide case property" data-label="CDQ to VigiQuinta"><div class="section"><div class="case-text"><div class="eyebrow">05 / CDQ → VIGIQUINTA</div><h2>From property care<br>to security.</h2><p class="pitch">“Clube da Quinta looks after your property. Shall we introduce VigiQuinta to complete the protection?”</p><div class="case-maths"><div><div class="math-label">10 CDQ clients add VigiQuinta monitoring</div><div class="math-line">10 × €600 per year</div></div><div class="big">+€6k</div></div><p class="note">Additional annual recurring revenue · reference scenario</p></div><div class="image" role="img" aria-label="Quinta do Lago services"></div></div></section>
