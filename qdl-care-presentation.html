@@ -230,6 +230,44 @@ h1,h2,h3{letter-spacing:-.04em}
 .dark .ask-card h3,.slide.dark .ask-card h3{color:#18271f!important}
 .dark .ask-card p,.slide.dark .ask-card p{color:#33473b!important}
 .dark .ask-card .number,.slide.dark .ask-card .number{color:#7a6035!important}
+
+/* BOARD V6 — owner service architecture and projector-sized simulator */
+.service-grid.four-services{grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-top:24px}
+.four-services .service-photo{height:92px}
+.four-services .box-inner{padding:18px 17px}
+.four-services .box-inner h3{font-size:clamp(17px,1.55vw,24px);line-height:1.16;min-height:54px;margin:9px 0}
+.four-services .box-inner p{font-size:13px;min-height:83px;line-height:1.45}
+.service-outcome{border-top:1px solid #d6dacd;color:#54735c;padding-top:10px;font-size:11px;font-weight:700;letter-spacing:.03em}
+.simulator-slide .lead{max-width:1070px;font-size:clamp(14px,1.2vw,18px);margin-top:10px;line-height:1.38}
+.simulator-slide .display.compact{font-size:clamp(32px,3.8vw,57px)}
+.sim-service-tabs{margin-top:14px;gap:8px}
+.sim-service-tabs .seg-btn{padding:10px 13px;font-size:12px}
+.board-simulator{display:grid;grid-template-columns:.94fr 1.06fr;gap:14px;margin-top:12px}
+.sim-compact,.sim-results-compact{background:#fff;border:1px solid #d5dacd;box-shadow:0 10px 30px #10271b13;padding:18px 22px}
+.sim-price{font-size:clamp(26px,3vw,39px);font-weight:600;letter-spacing:-.05em;margin-top:6px;line-height:1.13}
+.sim-price span{font-size:13px;letter-spacing:0;font-weight:400;color:#5d6e63}
+.sim-explain{color:#5d6e63;font-size:12px;margin:5px 0 15px}
+.sim-compact .range-group{margin-bottom:13px}
+.sim-compact .range-top{margin-bottom:5px}
+.sim-compact input[type=range]{height:17px}
+.sim-compact .range-value{font-size:24px}
+.sim-basis{padding:10px 12px;border:1px solid #d8dfd3;background:#eef2e9;display:flex;flex-wrap:wrap;gap:5px 13px;align-items:center;font-size:11px;color:#425447}
+.sim-basis strong{color:#153b27;font-size:17px}
+.sim-hint{margin:10px 0 0;font-size:11px;color:#5a645e}
+.sim-results-compact{display:grid;grid-template-columns:1fr 1fr;gap:9px;align-content:stretch}
+.sim-metric{background:#eff1e9;padding:12px 14px;display:flex;flex-direction:column;justify-content:center;min-height:74px}
+.sim-metric span{font-size:11px;color:#526357;line-height:1.25}
+.sim-metric strong{display:block;font-size:clamp(19px,2.1vw,30px);letter-spacing:-.045em;line-height:1.18;margin-top:5px;color:#15281d}
+.sim-metric.main{background:#173b2a;grid-column:span 2;min-height:69px;flex-direction:row;align-items:center;justify-content:space-between;gap:15px}
+.sim-metric.main span,.sim-metric.main strong{color:#fff}
+.sim-metric.main strong{font-size:clamp(23px,2.45vw,36px);margin-top:0;white-space:nowrap}
+.sim-metric.mini{grid-column:span 2;background:transparent;padding:0 3px;min-height:0}
+.sim-metric.mini span{font-size:11px}
+.sim-disclaimer{font-size:11px;color:#55685d;line-height:1.4;margin-top:11px}
+@media(min-width:1050px) and (max-height:840px){.simulator-slide{padding-top:68px;padding-bottom:72px}.simulator-slide .display.compact{font-size:clamp(31px,3.4vw,48px)}.simulator-slide .lead{font-size:14px;margin-top:6px}.sim-service-tabs{margin-top:9px}.board-simulator{margin-top:9px}.sim-compact,.sim-results-compact{padding:14px 18px}.sim-metric{min-height:62px;padding:9px 12px}.sim-metric.main{min-height:60px}.sim-compact .range-group{margin-bottom:9px}.sim-disclaimer{margin-top:8px}}
+@media(max-width:1050px){.service-grid.four-services{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:780px){.board-simulator{grid-template-columns:1fr}.service-grid.four-services{grid-template-columns:1fr}.four-services .box-inner p{min-height:0}.four-services .box-inner h3{min-height:0}}
+
 </style>
 </head>
 <body>
@@ -254,7 +292,7 @@ h1,h2,h3{letter-spacing:-.04em}
       <h2 class="display compact">The property is one.<br>The opportunity is <span class="gold">fragmented.</span></h2>
       <p class="lead">Today, the same homeowner can interact with multiple QDL services, yet the commercial experience is not designed as one relationship. That limits referrals, hides value and weakens measurement.</p>
       <div class="grid-3">
-        <div class="card"><div class="number">01 / Customer</div><h3>Too many separate conversations</h3><p>The client may deal with different teams for security, gardens and property support, even though the need sits around one home.</p></div>
+        <div class="card"><div class="number">01 / Customer</div><h3>Too many separate conversations</h3><p>A homeowner may engage separate providers for landscaping, security, property management and rental management.</p></div>
         <div class="card"><div class="number">02 / Commercial</div><h3>Referrals are not systemised</h3><p>Cross-sell depends too much on individual behaviour, not on a repeatable commercial mechanism with a clear reason for the customer to act.</p></div>
         <div class="card"><div class="number">03 / Finance</div><h3>Value is hard to prove</h3><p>Without a visible model, we cannot show which referrals create incremental contribution and which simply move money around.</p></div>
       </div>
@@ -263,14 +301,16 @@ h1,h2,h3{letter-spacing:-.04em}
 
   <section class="slide cream" data-label="The ecosystem" aria-label="The ecosystem slide">
     <div class="content">
-      <div class="eyebrow">02 / The ecosystem</div>
-      <h2 class="display compact">Three specialist teams.<br>One stronger client relationship.</h2>
-      <p class="lead">The concept does not create a new business unit. It coordinates existing ones and gives the client a more coherent reason to stay inside the QDL ecosystem.</p>
-      <div class="service-grid">
-        <article class="service"><div class="service-photo" aria-hidden="true"></div><div class="box-inner"><div class="label">Outdoor living</div><h3>Q Landscape</h3><p>Landscape design, construction, garden care and pool support.</p><ul><li>Project quality</li><li>Maintenance relationship</li><li>Opportunity for upsell and retention</li></ul></div></article>
-        <article class="service"><div class="service-photo" aria-hidden="true"></div><div class="box-inner"><div class="label">Protection</div><h3>VigiQuinta</h3><p>Security systems, monitoring and technical assistance.</p><ul><li>Entry through installation</li><li>Recurring contracts</li><li>High-trust category</li></ul></div></article>
-        <article class="service"><div class="service-photo" aria-hidden="true"></div><div class="box-inner"><div class="label">Property & lifestyle</div><h3>Clube da Quinta</h3><p>Concierge, Property Management and Rentals.</p><ul><li>Relationship entry point</li><li>Warm introductions</li><li>Lifestyle adjacency</li></ul></div></article>
+      <div class="eyebrow">02 / Four owner services · three business units</div>
+      <h2 class="display compact">Four services.<br>One owner relationship.</h2>
+      <p class="lead">Our target is the property owner. Q Landscape, VigiQuinta and Clube da Quinta can serve different needs around the same home. CDQ Property Management and Rental Management are distinct services.</p>
+      <div class="service-grid four-services">
+        <article class="service"><div class="service-photo" aria-hidden="true"></div><div class="box-inner"><div class="label">Q Landscape</div><h3>Garden &amp; Pool Care</h3><p>Landscape works and recurring garden or pool maintenance.</p><div class="service-outcome">Projects → maintenance</div></div></article>
+        <article class="service"><div class="service-photo" aria-hidden="true"></div><div class="box-inner"><div class="label">VigiQuinta</div><h3>Security</h3><p>Security systems, monitoring and technical assistance.</p><div class="service-outcome">Installation → monitoring</div></div></article>
+        <article class="service"><div class="service-photo" aria-hidden="true"></div><div class="box-inner"><div class="label">Clube da Quinta</div><h3>Property Management</h3><p>Looking after the owner's property, with checks and coordinated care.</p><div class="service-outcome">Owner care relationship</div></div></article>
+        <article class="service"><div class="service-photo" aria-hidden="true"></div><div class="box-inner"><div class="label">Clube da Quinta</div><h3>Rental Management</h3><p>Managing a homeowner's rental activity and the retained management revenue.</p><div class="service-outcome">Owner rental portfolio</div></div></article>
       </div>
+      <p class="small" style="margin-top:12px">Rental Management is sold to the homeowner. This is not a pitch to guests booking accommodation.</p>
     </div>
   </section>
 
@@ -342,28 +382,28 @@ h1,h2,h3{letter-spacing:-.04em}
     </div>
   </section>
 
-  <section class="slide cream" data-label="Sales pitches" aria-label="Sales pitches slide">
+  <section class="slide cream" data-label="Sales pitches" aria-label="Owner-focused commercial pitches">
     <div class="content">
       <div class="eyebrow">05 / The commercial conversation</div>
-      <h2 class="display compact">Show the sales pitch.<br>Not just the concept.</h2>
-      <p class="lead">These are illustrative scripts to show how the proposition could come alive in conversation. Use keys <strong>1</strong>, <strong>2</strong> and <strong>3</strong> on this slide to switch the scenarios.</p>
-      <div class="segmented" role="group" aria-label="Sales pitch scenarios">
-        <button class="seg-btn" data-pitch="owner" aria-pressed="true">1 · Property owner</button>
-        <button class="seg-btn" data-pitch="security" aria-pressed="false">2 · Security customer</button>
-        <button class="seg-btn" data-pitch="rental" aria-pressed="false">3 · Rental enquiry</button>
+      <h2 class="display compact">Four entry points.<br>One homeowner.</h2>
+      <p class="lead">Use keys <strong>1–4</strong> to switch the selling conversation. Every script targets an owner and a relevant additional QDL service.</p>
+      <div class="segmented" role="group" aria-label="Owner pitch scenarios">
+        <button class="seg-btn" data-pitch="landscape" aria-pressed="false">1 · Landscape</button>
+        <button class="seg-btn" data-pitch="security" aria-pressed="false">2 · Security</button>
+        <button class="seg-btn" data-pitch="owner" aria-pressed="true">3 · Property Management</button>
+        <button class="seg-btn" data-pitch="rental" aria-pressed="false">4 · Rental Management</button>
       </div>
-      <div class="seg-hint">Keyboard-friendly · no mouse needed</div>
       <div class="pitch-wrap">
         <div class="pitch-main">
-          <div class="pitch-bridge" id="pitch-bridge">Clube da Quinta → Q Landscape</div>
-          <h3 id="pitch-title">You already trust us with your home.</h3>
-          <div class="pitch-script" id="pitch-script">“As we already help look after your property, would it be useful for us to introduce the Q Landscape team? We can coordinate the introduction so you can explore the options without starting from scratch.”</div>
-          <div class="small">Illustrative script only. No approved customer benefit is being promised here.</div>
+          <div class="pitch-bridge" id="pitch-bridge">Q Landscape / VigiQuinta → CDQ Property Management</div>
+          <h3 id="pitch-title">Who looks after your home when you are away?</h3>
+          <div class="pitch-script" id="pitch-script">“We already help you look after an important part of your property. Would you like an introduction to Clube da Quinta's Property Management team to explore a more coordinated approach to caring for your home?”</div>
+          <div class="small">Illustrative owner-facing script. No package or reward is approved.</div>
         </div>
         <aside class="pitch-side">
-          <div class="item"><div class="head">Why it works</div><p id="pitch-logic">An existing trusted relationship creates a warm introduction to a neighbouring need.</p></div>
-          <div class="item"><div class="head">Customer trigger</div><p id="pitch-trigger">A client who already sees QDL as helpful and relevant in the context of the property.</p></div>
-          <div class="item"><div class="head">Desired next step</div><p id="pitch-next">Permission for a warm introduction and a tracked enquiry.</p></div>
+          <div class="item"><div class="head">Why this matters</div><p id="pitch-logic">The existing service relationship provides a trusted introduction to ongoing property care.</p></div>
+          <div class="item"><div class="head">Owner trigger</div><p id="pitch-trigger">The owner spends time away and would value regular property oversight.</p></div>
+          <div class="item"><div class="head">Next step</div><p id="pitch-next">Consent to introduce the Property Management team and track the qualified referral.</p></div>
         </aside>
       </div>
     </div>
@@ -382,36 +422,43 @@ h1,h2,h3{letter-spacing:-.04em}
     </div>
   </section>
 
-  <section class="slide cream" data-label="Simulator" aria-label="Illustrative simulator slide">
+  <section class="slide cream simulator-slide" data-label="Simulator" aria-label="Board simulator slide">
     <div class="content">
-      <div class="eyebrow">07 / Illustrative simulator</div>
-      <h2 class="display compact">Even a vague model<br>should show the potential.</h2>
-      <p class="lead">The inputs are hypothetical reference values, not forecasts. Use keys <strong>1–6</strong> to select a variable, then <strong>+</strong>/<strong>−</strong> to adjust it without a mouse. The capped reward rate is calculated automatically from years and services.</p>
-      <div class="sim-layout">
-        <div class="sim-card">
-          <h3>Illustrative pilot inputs</h3>
-          <div class="range-group"><div class="range-top"><div class="range-label">New qualifying cross-sell contracts</div><div class="range-value" id="contractsVal">18</div></div><input id="contracts" type="range" min="5" max="50" value="18" step="1"><div class="range-help">How many additional contracts the pilot might convert.</div></div>
-          <div class="range-group"><div class="range-top"><div class="range-label">Average annual contract value</div><div class="range-value" id="valueVal">€2,400</div></div><input id="avgValue" type="range" min="1000" max="6000" value="2400" step="100"><div class="range-help">Illustrative average value across participating services.</div></div>
-          <div class="range-group"><div class="range-top"><div class="range-label">Contribution margin</div><div class="range-value" id="marginVal">28%</div></div><input id="margin" type="range" min="10" max="45" value="28" step="1"><div class="range-help">Illustrative margin before reward and operating costs.</div></div>
-          <div class="range-group"><div class="range-top"><div class="range-label">Years with QDL (illustrative)</div><div class="range-value" id="tenureVal">3 years</div></div><input id="tenure" type="range" min="1" max="6" value="3" step="1" aria-label="Illustrative tenure"><div class="range-help">1% base in year one, rising by year to a 4% base-rate ceiling.</div></div>
-          <div class="range-group"><div class="range-top"><div class="range-label">Active services in ecosystem</div><div class="range-value" id="serviceCountVal">3 services</div></div><input id="serviceCount" type="range" min="1" max="3" value="3" step="1" aria-label="Number of active services"><div class="range-help">One service: no bonus · two: +0.5 pp · three or more: +1 pp.</div></div>
-          <div class="range-group"><div class="range-top"><div class="range-label">Progressive cashback rate (capped)</div><div class="range-value" id="cashbackVal">4%</div></div><div class="range-help">Automatically calculated. Max rate 5%; annual credit limit €X per client to be approved.</div>
-          <div class="range-group"><div class="range-top"><div class="range-label">Estimated redemption rate</div><div class="range-value" id="redeemVal">60%</div></div><input id="redemption" type="range" min="20" max="100" value="60" step="5"><div class="range-help">Illustrative share of cashback likely to be redeemed.</div></div>
-          <div class="range-group"><div class="range-top"><div class="range-label">Pilot operating cost</div><div class="range-value" id="opsVal">€4,500</div></div><input id="ops" type="range" min="0" max="12000" value="4500" step="500"><div class="range-help">Illustrative setup, coordination and management cost.</div></div>
-        </div>
-        <div class="sim-card">
-          <h3>Illustrative outputs</h3>
-          <div class="result-grid">
-            <div class="result"><div class="r-label">Incremental revenue</div><div class="r-value" id="revOut">€43,200</div><div class="r-small">New revenue associated with the qualifying cross-sell contracts.</div></div>
-            <div class="result"><div class="r-label">Contribution before rewards</div><div class="r-value" id="contribOut">€12,096</div><div class="r-small">Illustrative contribution generated before cashback redemption and pilot operating costs.</div></div>
-            <div class="result"><div class="r-label">Issued cashback</div><div class="r-value" id="issuedOut">€2,160</div><div class="r-small">Illustrative wallet credit created by the qualifying cross-sell activity.</div></div>
-            <div class="result"><div class="r-label">Conservative face-value redemption cost</div><div class="r-value" id="redeemedOut">€1,296</div><div class="r-small">Uses the full face value of redeemed credits as a conservative proxy; actual consolidated economic cost depends on use and displaced spend.</div></div>
-            <div class="result highlight"><div class="r-label">Net illustrative contribution</div><div class="r-value" id="netOut">€6,300</div><div class="r-small">Illustrative contribution less redeemed face-value credit and operating costs, before tax/accounting and cannibalisation adjustments.</div></div>
-            <div class="result"><div class="r-label">Illustrative break-even contracts</div><div class="r-value" id="breakevenOut">8</div><div class="r-small">Approximate number of similar contracts needed to cover illustrative redemption and pilot costs.</div></div>
+      <div class="eyebrow">07 / Owner service economics · reference scenarios</div>
+      <h2 class="display compact">What could one more<br>owner relationship deliver?</h2>
+      <p class="lead">Choose a <strong>service sold to an owner</strong> (keys 1–4). Move the two sliders to test incremental contracts and contribution margin. All figures are <strong>illustrative reference values</strong>, not forecasts.</p>
+      <div class="segmented sim-service-tabs" role="group" aria-label="Choose incremental service">
+        <button class="seg-btn" data-sim-service="landscape" aria-pressed="false">1 · Landscape</button>
+        <button class="seg-btn" data-sim-service="security" aria-pressed="false">2 · Security</button>
+        <button class="seg-btn" data-sim-service="property" aria-pressed="true">3 · Property Management</button>
+        <button class="seg-btn" data-sim-service="rental" aria-pressed="false">4 · Rental Management</button>
+      </div>
+      <div class="board-simulator">
+        <div class="sim-compact">
+          <div class="label" id="sim-service-label">CDQ Property Management · illustrative annual fee</div>
+          <div class="sim-price" id="sim-value">€3,600 <span>/ owner / year</span></div>
+          <p class="sim-explain" id="sim-explain">Reference recurring management fee, not a confirmed QDL price.</p>
+          <div class="range-group">
+            <div class="range-top"><div class="range-label">New incremental owner contracts</div><div class="range-value" id="sim-contracts-label">10</div></div>
+            <input id="sim-contracts" type="range" min="0" max="40" step="1" value="10" aria-label="New incremental owner contracts">
           </div>
-          <p class="small" style="margin-top:16px">Directional scenario only. Assumes 12 months and 100% incremental contracts; annual cap is not parameterised. Reward may be cheaper than face value when redeemed on incremental low-cost experiences, or fully costly when displacing existing purchases. Final rules require Finance approval.</p>
+          <div class="range-group">
+            <div class="range-top"><div class="range-label">Contribution margin · reference</div><div class="range-value" id="sim-margin-label">25%</div></div>
+            <input id="sim-margin" type="range" min="5" max="50" step="1" value="25" aria-label="Illustrative contribution margin">
+          </div>
+          <div class="sim-basis"><span>Progressive wallet</span><strong id="sim-rate">4% cashback</strong><span>3-year owner, 3 active services · 60% redeemed (reference)</span></div>
+          <p class="sim-hint">Without mouse: 1–4 service · <strong>+</strong>/<strong>−</strong> contracts · <strong>Shift + ↑/↓</strong> margin</p>
+        </div>
+        <div class="sim-results-compact">
+          <div class="sim-metric"><span>Additional retained QDL revenue</span><strong id="sim-revenue">€36,000</strong></div>
+          <div class="sim-metric"><span>Contribution before wallet</span><strong id="sim-contribution">€9,000</strong></div>
+          <div class="sim-metric"><span>Cashback issued · illustrative</span><strong id="sim-cashback">€1,440</strong></div>
+          <div class="sim-metric"><span>Redeemed face-value cost proxy</span><strong id="sim-cost">€864</strong></div>
+          <div class="sim-metric main"><span>Incremental contribution after reward</span><strong id="sim-net">€8,136</strong></div>
+          <div class="sim-metric mini"><span>Excludes one-off pilot implementation costs, additional capacity requirements and purchases that would happen anyway.</span></div>
         </div>
       </div>
+      <p class="sim-disclaimer" id="sim-disclaimer">Rental Management must be calculated using CDQ-retained management revenue, not the gross villa booking value. Values are hypothetical; reference prices, margins, redemption cost, eligibility and tax/accounting treatment require Finance validation.</p>
     </div>
   </section>
 
@@ -437,7 +484,7 @@ h1,h2,h3{letter-spacing:-.04em}
 
 <nav class="controls" id="controls" aria-label="Presentation navigation">
   <div class="nav-arrows"><button id="prev" type="button" aria-label="Previous slide">←</button><div class="counter"><span id="current">01</span> / <span id="total">09</span></div><button id="next" type="button" aria-label="Next slide">→</button></div>
-  <div class="progress-wrap"><div class="track"><div class="fill" id="fill"></div></div><div class="helper">1–3 switch scenarios · +/- adjust selected input</div></div>
+  <div class="progress-wrap"><div class="track"><div class="fill" id="fill"></div></div><div class="helper">1–4 select owner service · +/- contracts</div></div>
   <div class="quick" id="quick"></div>
 </nav>
 
@@ -509,21 +556,19 @@ h1,h2,h3{letter-spacing:-.04em}
   document.getElementById('fullBtn').addEventListener('click',()=>{if(document.fullscreenElement){document.exitFullscreen&&document.exitFullscreen()}else{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}});
 
   const pitchData={
-    owner:{bridge:'Clube da Quinta → Q Landscape',title:'You already trust us with your home.',script:'“As we already help look after your property, would it be useful for us to introduce the Q Landscape team? We can coordinate the introduction so you can explore the options without starting from scratch.”',logic:'An existing trusted relationship creates a warmer, more credible introduction to a complementary need.',trigger:'A homeowner who already engages QDL around the property and is likely to value convenience and trust.',next:'Permission for a warm introduction and a tracked enquiry.'},
-    security:{bridge:'VigiQuinta → Property Management',title:'Protection does not end at the alarm.',script:'“Your security system is one part of looking after the property. Would it be useful for us to connect you with Clube da Quinta to explore a broader property-care solution?”',logic:'Security and property care are naturally adjacent, particularly for owners who spend time away from the property.',trigger:'A client already investing in protection and potentially open to a wider home-care relationship.',next:'A relevant introduction to CDQ and a clearly owned follow-up.'},
-    rental:{bridge:'Clube da Quinta → Direct Rental Enquiry',title:'Give them a reason to stay in the conversation.',script:'“Thank you for your enquiry. We are checking the property’s availability with the owner. In the meantime, our team can help you understand the value of booking directly with Clube da Quinta and the wider Quinta do Lago experience.”',logic:'A thoughtful first reply can keep the guest engaged while availability is being confirmed, rather than losing momentum.',trigger:'A guest who has enquired and is waiting for an answer, therefore highly sensitive to quality of communication.',next:'Maintain interest, build trust and move towards a measurable direct booking outcome.'}
+    landscape:{bridge:'Q Landscape → CDQ Property Management',title:'You care for the garden. We can care for the property.',script:'“We know how important your outdoor space is. Would you like us to connect you with Clube da Quinta to explore property management for the home as a whole?”',logic:'A satisfied landscape client already trusts QDL with part of the home.',trigger:'A homeowner with an existing garden or pool maintenance relationship.',next:'Qualified Property Management introduction and specialist follow-up.'},
+    security:{bridge:'VigiQuinta → CDQ Property Management',title:'Security is one part of looking after your home.',script:'“Your security system protects the property. When you are away, who looks after the day-to-day details? We can introduce you to Clube da Quinta Property Management.”',logic:'Security creates a strong reason to discuss ongoing care, without forcing a bundle.',trigger:'An owner who lives elsewhere for part of the year.',next:'Consent-based referral to CDQ Property Management.'},
+    owner:{bridge:'Q Landscape / VigiQuinta → CDQ Property Management',title:'Who looks after your home when you are away?',script:'“We already help you look after an important part of your property. Would you like an introduction to Clube da Quinta’s Property Management team to explore a more coordinated approach to caring for your home?”',logic:'The existing service relationship creates a trusted introduction to property oversight.',trigger:'The owner wants reliable property care while away.',next:'Consent to introduce Property Management and track the outcome.'},
+    rental:{bridge:'CDQ Property Management → CDQ Rental Management',title:'Your property can be cared for and professionally managed for rentals.',script:'“If you are considering renting out your home, would you like to explore how Clube da Quinta’s Rental Management team could handle the rental side while Property Management looks after the home?”',logic:'Two distinct owner services can complement each other without confusing management of a home with selling accommodation to guests.',trigger:'An owner considering short-term rental activity or already renting through another manager.',next:'Arrange a Rental Management discussion, subject to owner objectives and management conditions.'}
   };
   const pitchEls={
     bridge:document.getElementById('pitch-bridge'),title:document.getElementById('pitch-title'),script:document.getElementById('pitch-script'),logic:document.getElementById('pitch-logic'),trigger:document.getElementById('pitch-trigger'),next:document.getElementById('pitch-next')
   };
-  function setPitch(key){
-    const data=pitchData[key];
-    document.querySelectorAll('[data-pitch]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.pitch===key)));
-    Object.keys(pitchEls).forEach(k=>pitchEls[k].textContent=data[k]);
-  }
+  function setPitch(key){const data=pitchData[key];document.querySelectorAll('[data-pitch]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.pitch===key)));Object.keys(pitchEls).forEach(k=>pitchEls[k].textContent=data[k]);}
   document.querySelectorAll('[data-pitch]').forEach(btn=>btn.addEventListener('click',()=>setPitch(btn.dataset.pitch)));
 
-  function loyaltyRate(years,services){return Math.min(5,Math.min(4,Math.max(1,years))+(services>=3?1:services===2?.5:0));}
+
+    function loyaltyRate(years,services){return Math.min(5,Math.min(4,Math.max(1,years))+(services>=3?1:services===2?.5:0));}
   const tenureSlider=document.getElementById('progressiveYears');
   const serviceButtons=[...document.querySelectorAll('[data-services]')];
   let selectedServices=3;
@@ -538,64 +583,44 @@ h1,h2,h3{letter-spacing:-.04em}
   tenureSlider.addEventListener('input',refreshLoyalty);
   serviceButtons.forEach(b=>b.addEventListener('click',()=>{selectedServices=+b.dataset.services;refreshLoyalty()}));
   refreshLoyalty();
-  const fmtCurrency=v=>new Intl.NumberFormat('en-GB',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(v);
-  const inputs={
-    tenure:document.getElementById('tenure'),
-    serviceCount:document.getElementById('serviceCount'),
-    contracts:document.getElementById('contracts'),
-    avgValue:document.getElementById('avgValue'),
-    margin:document.getElementById('margin'),
-    redemption:document.getElementById('redemption'),
-    ops:document.getElementById('ops')
+  const fmtCurrency=n=>new Intl.NumberFormat('en-GB',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n);
+  const serviceModels={
+    landscape:{name:'Q Landscape · garden/pool care',value:2400,margin:10,explain:'Illustrative annual retained service revenue. Vanessa reported service prices, but billing periodicity remains unconfirmed.'},
+    security:{name:'VigiQuinta · monitoring/assistance',value:1800,margin:25,explain:'Illustrative annual recurring revenue, excluding one-off installation unless separately modelled.'},
+    property:{name:'CDQ · Property Management',value:3600,margin:25,explain:'Illustrative annual property-management fee paid by the homeowner; not rental booking revenue.'},
+    rental:{name:'CDQ · Rental Management',value:5000,margin:30,explain:'Illustrative €25,000 annual gross bookings × 20% CDQ retained share = €5,000 QDL revenue. This is NOT €25,000 of QDL revenue.'}
   };
-  const outputs={
-    tenureVal:document.getElementById('tenureVal'), serviceCountVal:document.getElementById('serviceCountVal'), contractsVal:document.getElementById('contractsVal'), valueVal:document.getElementById('valueVal'), marginVal:document.getElementById('marginVal'), cashbackVal:document.getElementById('cashbackVal'), redeemVal:document.getElementById('redeemVal'), opsVal:document.getElementById('opsVal'),
-    revOut:document.getElementById('revOut'), contribOut:document.getElementById('contribOut'), issuedOut:document.getElementById('issuedOut'), redeemedOut:document.getElementById('redeemedOut'), netOut:document.getElementById('netOut'), breakevenOut:document.getElementById('breakevenOut')
-  };
-  function recalc(){
-    const contracts=+inputs.contracts.value;
-    const avgValue=+inputs.avgValue.value;
-    const margin=+inputs.margin.value/100;
-    const cashback=loyaltyRate(+inputs.tenure.value,+inputs.serviceCount.value)/100;
-    const redemption=+inputs.redemption.value/100;
-    const ops=+inputs.ops.value;
-    const revenue=contracts*avgValue;
-    const contribution=revenue*margin;
-    const issued=revenue*cashback;
-    const redeemed=issued*redemption;
-    const net=contribution-redeemed-ops;
-    const contributionPerContract=(avgValue*margin)-(avgValue*cashback*redemption);
-    const breakeven=contributionPerContract>0?Math.max(0,Math.ceil(ops/contributionPerContract)):'Not viable';
-
-    outputs.contractsVal.textContent=contracts;
-    outputs.valueVal.textContent=fmtCurrency(avgValue);
-    outputs.marginVal.textContent=Math.round(margin*100)+'%';
-    outputs.tenureVal.textContent=inputs.tenure.value+' years';
-    outputs.serviceCountVal.textContent=inputs.serviceCount.value+' services';
-    outputs.cashbackVal.textContent=(cashback*100).toLocaleString('en-GB',{maximumFractionDigits:1})+'%';
-    outputs.redeemVal.textContent=Math.round(redemption*100)+'%';
-    outputs.opsVal.textContent=fmtCurrency(ops);
-    outputs.revOut.textContent=fmtCurrency(revenue);
-    outputs.contribOut.textContent=fmtCurrency(contribution);
-    outputs.issuedOut.textContent=fmtCurrency(issued);
-    outputs.redeemedOut.textContent=fmtCurrency(redeemed);
-    outputs.netOut.textContent=fmtCurrency(net);
-    outputs.breakevenOut.textContent=breakeven;
+  let simService='property';
+  const contractsInput=document.getElementById('sim-contracts'),marginInput=document.getElementById('sim-margin');
+  const simEl=id=>document.getElementById(id);
+  function selectSimulation(key){
+    simService=key;
+    marginInput.value=serviceModels[key].margin;
+    document.querySelectorAll('[data-sim-service]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.simService===key)));
+    recalcSimulation();
   }
-  Object.values(inputs).forEach(input=>input.addEventListener('input',recalc));
-  recalc();
-
-  let selectedSimInput='contracts';
-  function adjustInput(id,delta){
-    const input=inputs[id];
-    if(!input) return;
-    const step=+input.step||1;
-    const min=+input.min; const max=+input.max;
-    const next=Math.min(max,Math.max(min,+input.value + delta*step));
-    input.value=next; recalc();
+  function recalcSimulation(){
+    const m=serviceModels[simService],count=+contractsInput.value,margin=+marginInput.value/100,rate=loyaltyRate(3,3)/100;
+    const revenue=count*m.value,contribution=revenue*margin,wallet=revenue*rate,redemption=wallet*.60,net=contribution-redemption;
+    simEl('sim-service-label').textContent=m.name;
+    simEl('sim-value').innerHTML=fmtCurrency(m.value)+' <span>/ owner / year</span>';
+    simEl('sim-explain').textContent=m.explain;
+    simEl('sim-contracts-label').textContent=count;
+    simEl('sim-margin-label').textContent=Math.round(margin*100)+'%';
+    simEl('sim-rate').textContent=(rate*100)+'% cashback';
+    simEl('sim-revenue').textContent=fmtCurrency(revenue);
+    simEl('sim-contribution').textContent=fmtCurrency(contribution);
+    simEl('sim-cashback').textContent=fmtCurrency(wallet);
+    simEl('sim-cost').textContent=fmtCurrency(redemption);
+    simEl('sim-net').textContent=fmtCurrency(net);
   }
+  document.querySelectorAll('[data-sim-service]').forEach(b=>b.addEventListener('click',()=>selectSimulation(b.dataset.simService)));
+  contractsInput.addEventListener('input',recalcSimulation);
+  marginInput.addEventListener('input',recalcSimulation);
+  selectSimulation('property');
 
-  document.addEventListener('keydown',e=>{
+
+    document.addEventListener('keydown',e=>{
     const tag=document.activeElement && document.activeElement.tagName;
     const isForm=tag==='INPUT' || tag==='TEXTAREA' || tag==='SELECT';
     if(isForm && e.key!=='Escape') return;
@@ -605,14 +630,10 @@ h1,h2,h3{letter-spacing:-.04em}
     if(overview.classList.contains('open')) return;
     if(current===3 && ['1','2','3'].includes(e.key)){ e.preventDefault(); selectedServices=+e.key;refreshLoyalty();return; }
     if(current===3 && ['+','=','-','_'].includes(e.key)){e.preventDefault();tenureSlider.value=Math.max(1,Math.min(6,+tenureSlider.value+(e.key==='-'||e.key==='_'?-1:1)));refreshLoyalty();return;}
-    if(current===5 && ['1','2','3'].includes(e.key)){
-      e.preventDefault();
-      const map={1:'owner',2:'security',3:'rental'};
-      setPitch(map[e.key]);
-      return;
-    }
-    if(current===7 && ['1','2','3','4','5','6','7'].includes(e.key)){e.preventDefault();selectedSimInput=({1:'contracts',2:'avgValue',3:'margin',4:'tenure',5:'serviceCount',6:'redemption',7:'ops'})[e.key];return;}
-    if(current===7 && ['+','=','-','_'].includes(e.key)){e.preventDefault();adjustInput(selectedSimInput,e.key==='-'||e.key==='_'?-1:1);return;}
+    if(current===5 && ['1','2','3','4'].includes(e.key)){e.preventDefault();setPitch(({1:'landscape',2:'security',3:'owner',4:'rental'})[e.key]);return;}
+    if(current===7 && ['1','2','3','4'].includes(e.key)){e.preventDefault();selectSimulation(({1:'landscape',2:'security',3:'property',4:'rental'})[e.key]);return;}
+    if(current===7 && ['+','=','-','_'].includes(e.key)){e.preventDefault();contractsInput.value=Math.max(0,Math.min(40,+contractsInput.value+(e.key==='-'||e.key==='_'?-1:1)));recalcSimulation();return;}
+    if(current===7 && e.shiftKey && (e.key==='ArrowUp'||e.key==='ArrowDown')){e.preventDefault();marginInput.value=Math.max(5,Math.min(50,+marginInput.value+(e.key==='ArrowUp'?1:-1)));recalcSimulation();return;}
     if(e.key==='ArrowRight' || e.key==='PageDown' || e.key===' '){e.preventDefault();go(current+1);return;}
     if(e.key==='ArrowLeft' || e.key==='PageUp' || e.key==='Backspace'){e.preventDefault();go(current-1);return;}
     if(e.key==='Home'){e.preventDefault();go(0);return;}
